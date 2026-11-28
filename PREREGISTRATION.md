@@ -656,3 +656,35 @@ seeds and about 500 people per group they may be noise, and nothing here support
 reading them as a gain from excluding a group. These results say nothing about real
 faces, or about whether real effects differ between populations, since the planted
 effects were identical in every group by construction.
+
+### A18 — A11 rerun with a training-frequency filter, frozen 2026-11-29 before any run
+
+Why: A17 found the AFR rows invalid (T1 failed in both modes), and diagnosed SNPs that do
+not vary in a training set without African genomes, standardised by a near-zero training
+SD. This addendum fixes the defect as a new analysis; A17's files stay as they are.
+
+The fix, in `gpu/ancestry_transfer.py` only (not in `ladder`, so every other result is
+unchanged bit for bit), behind `--min-train-maf`: for each run, compute each SNP's
+minor-allele frequency on that run's training rows only, and keep the SNPs with MAF at
+least **0.01**. The same rule applies to IN, OUT and the permuted control. A causal SNP
+that fails the rule is dropped from ORACLE too, because a weight for a SNP that never
+varies in training cannot be estimated. The number of SNPs and causal SNPs dropped is
+stored per run. Nothing else changes: groups, seeds, splits, matched training size,
+rows, modes, and the T1 and T2 rules and thresholds of A11.
+
+Outputs: `gpu/ancestry_transfer_kg_maf01.json` and
+`gpu/ancestry_transfer_kg_hidden_maf01.json` (GPU machine), and
+`gpu/ancestry_transfer_sim_maf01.json` (here).
+
+Expected, written now:
+1. The diagnosis is confirmed if AFR passes T1 in both modes and AFR's OUT ORACLE gain
+   is positive. If AFR still fails T1, the diagnosis was wrong or incomplete, and AFR
+   stays invalid.
+2. AFR, visible causal SNPs: portability below 0.9 and the lowest of the five groups,
+   because causal SNPs that vary only in African genomes are now dropped from the OUT
+   model, and the signal they carry cannot be learned without African training data.
+3. AFR, hidden: also the lowest of the five.
+4. AMR, EAS, EUR, SAS: portability within ±0.15 of A17 in both modes; the filter drops
+   few SNPs when a smaller or less diverse group is held out.
+5. Simulated panel: identical to A14 to printed precision, if no simulated SNP falls
+   below MAF 0.01 in any training set (a regression check of the new code path).

@@ -22,6 +22,7 @@ result exists, and seed plumbing lands before any neural run.
 | 11 | A9: pair-finding screen, `gpu/pair_screen.py`, ADD/DOM/EPI/MIX x 5 cohorts | here | simulated: EPI +0.080 (A12); 1000 Genomes: no gain (A16) |
 | 12 | A10: power test of A5, simulated mirror S150/S300 here; K150 and K300-S85 on 1000 Genomes | here, then GPU machine | done: K150 passes, power explanation supported (A15) |
 | 13 | A11: ancestry transfer, `gpu/ancestry_transfer.py`; simulated machinery check here; 1000 Genomes visible and hidden-causal on GPU | here, then GPU machine | done (A17): 4 groups port fully; AFR invalid (standardisation defect, fix to pre-register) |
+| 14 | A18: A11 rerun with training MAF >= 0.01 filter (AFR fix); simulated regression check here, 1000 Genomes on GPU | here, then GPU machine | frozen 2026-11-29 |
 
 Out of scope by design (Track B): QC of the 3DFN genotype files, FLAME registration
 of real scans, the FLAME 2020 licence, and any claim about real faces.
