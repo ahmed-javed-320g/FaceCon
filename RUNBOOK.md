@@ -355,7 +355,7 @@ Extract the update zip over the project folder, then:
 
 ```powershell
 cd D:\FaceCon\facecon_gpu_package\facecon_gpu
-powershell -ExecutionPolicy Bypass -File scripts\gpu_round2.ps1 -Steps transfer_maf,transfer_hidden_maf
+powershell -ExecutionPolicy Bypass -File scripts\gpu_round2.ps1    # finished steps are skipped, so this runs only the two A18 steps
 ```
 
 About 25 minutes in total. It writes `gpu/ancestry_transfer_kg_maf01.json` and

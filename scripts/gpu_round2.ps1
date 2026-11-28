@@ -11,6 +11,8 @@
 param([string[]]$Steps = @("k150", "pair", "transfer", "transfer_hidden", "split85", "transfer_maf", "transfer_hidden_maf"))
 
 $ErrorActionPreference = "Continue"
+# with -File, "a,b" arrives as one string: split it into step names
+$Steps = @($Steps | ForEach-Object { $_ -split "," } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 $env:PYTHONUNBUFFERED = "1"
 $root = (Get-Location).Path
 
