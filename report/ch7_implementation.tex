@@ -121,8 +121,8 @@ Table~\ref{tab:tmetrics} summarises the test metrics for the suite, and Table~\r
 \begin{tabular}{|P{5.2cm}|P{9.3cm}|}
 \hline
 \textbf{Metric} & \textbf{Value} \\ \hline
-Number of test cases & 44 automated test cases \\ \hline
-Number of test cases passed & 44 \\ \hline
+Number of test cases & 48 automated test cases \\ \hline
+Number of test cases passed & 48 \\ \hline
 Number of test cases failed & 0 in the final run \\ \hline
 Test case defect density & 0 per cent in the final run, computed as failed test cases divided by executed test cases \\ \hline
 Test case effectiveness & 4 of the 6 defects found during this phase are now guarded by a dedicated test (67 per cent). The defects themselves were found by a manual review, by the oracle control, and by a negative control, after which the tests were written \\ \hline
@@ -156,4 +156,4 @@ FR-03, FR-04 & Scan ingestion and FLAME registration & Not yet testable, since t
 \end{table}
 
 \section{Conclusion}
-This chapter described the prototype that implements the FaceCon methodology: a simulated cohort generator matched to the public description of the target study, a real genotype panel, a stand-in face model, published association signals, the appearance module, two SNP representations, four baselines, four neural models, and a set of controls. It also described a second cohort in which the simulated genotypes are replaced by real ones from the 1000 Genomes Project, and the 44 automated test cases, all of which pass, traced to the requirements. Genotype QC and allele alignment are now exercised on real files, although not yet on the 3DFN genotypes themselves. FLAME registration of real scans is implemented and validated on synthetic scans, within $0.5$ mm of the shape vector they were generated from, but has not been run on real scans. The appearance module reproduces the public calculator, and a check against self-reported eye colour in an open cohort is implemented but not yet run. With the implementation verified, Chapter~\ref{ch:results} reports the experiments run on it.
+This chapter described the prototype that implements the FaceCon methodology: a simulated cohort generator matched to the public description of the target study, a real genotype panel, a stand-in face model, published association signals, the appearance module, two SNP representations, four baselines, four neural models, and a set of controls. It also described a second cohort in which the simulated genotypes are replaced by real ones from the 1000 Genomes Project, and the 48 automated test cases, all of which pass, traced to the requirements. Genotype QC and allele alignment are now exercised on real files, although not yet on the 3DFN genotypes themselves. FLAME registration of real scans is implemented and validated on synthetic scans, within $0.5$ mm of the shape vector they were generated from, but has not been run on real scans. The appearance module reproduces the public calculator, and a check against self-reported eye colour in an open cohort is implemented but not yet run. With the implementation verified, Chapter~\ref{ch:results} reports the experiments run on it.

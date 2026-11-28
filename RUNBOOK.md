@@ -183,7 +183,7 @@ fails, the later steps do not depend on it except where noted.
 
 ```bash
 git pull
-python -m pytest -q                 # expect 44 passed
+python -m pytest -q                 # expect 48 passed
 ```
 
 ## 1. The mixed architecture on real genotypes (~30 min)
@@ -290,3 +290,59 @@ Then the report needs Chapter 8 extended with steps 1, 3, 5 and 6, and the RQ st
 table updated: RQ4 and RQ8 move off "not yet answered", and RQ5 gains the non-additive
 neural comparison. PREREGISTRATION.md gets an addendum for anything that came out
 against its stated expectation — as Addenda A1 and A2 already do.
+
+---
+
+# GPU round 2: A10 and A11 (frozen 2026-11-28)
+
+Both need `outputs/kg_geno/genotypes_1kg.npz`, which exists only on the GPU machine.
+They use the CPU, not the GPU. Nothing here overwrites a committed result.
+
+```bash
+git pull
+python -m pytest -q
+```
+
+## R2.1 A10, is A5's failure a matter of power? (~40 min each)
+
+```bash
+python -m gpu.controls --config config/kg_na_mix_c150.yaml    --out gpu/controls_kg_na_mix_c150.json
+python -m gpu.controls --config config/kg_na_mix_split85.yaml --out gpu/controls_kg_na_mix_split85.json
+```
+
+Read the A3-NA line of the first one. PASS supports the power explanation; FAIL, with the
+simulated S150 passing (already in `gpu/controls_na_mix_d5.json`), contradicts it. The
+second is secondary: its test set is half the size. The exit code is 1 when a required
+check fails; that is a result, not a crash.
+
+## R2.2 A11, ancestry transfer on real genotypes (~1 to 2 h each)
+
+```bash
+python -m gpu.ancestry_transfer --config config/kg.yaml --out gpu/ancestry_transfer_kg.json
+python -m gpu.ancestry_transfer --config config/kg.yaml --hide-causal --out gpu/ancestry_transfer_kg_hidden.json
+```
+
+Read the table: screen gain IN and OUT for each super-population on the same people, and
+the portability ratio. The pre-registered expectation is high portability with causal
+SNPs visible, lower with them hidden, lowest for AFR.
+
+## R2.4 A9 replication: the pair screen on real genotypes (~1 h)
+
+Added after the simulated results (A12); the method is exactly as frozen in A9.
+
+```bash
+python -m gpu.pair_screen --config config/kg_na_mix.yaml --out gpu/pair_screen_kg_mix.json
+```
+
+Read `stage1_causal_recall` and `true_pairs_reachable` first: they say whether stage 1
+still reaches the causal SNPs once they sit among 100,000 correlated ones.
+
+## R2.3 Bring them back
+
+```bash
+git add gpu/controls_kg_na_mix_c150.json gpu/controls_kg_na_mix_split85.json \
+        gpu/ancestry_transfer_kg.json gpu/ancestry_transfer_kg_hidden.json \
+        gpu/pair_screen_kg_mix.json
+git commit -m "GPU round 2: A10 K150/K300-S85, A11 on 1000 Genomes"
+git push
+```

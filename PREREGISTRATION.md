@@ -492,3 +492,76 @@ The simulated panel (`real_match.yaml`, three synthetic groups, unlinked SNPs) i
 run here first as a check of the machinery only. With no linkage, hidden-causal mode
 is meaningless and is not run; portability there is expected to be high (≥ 0.8),
 because the only difference between groups is allele frequency.
+
+### A12 — results of A9: the pair screen finds the planted pairs and invents none
+
+`gpu/pair_screen_{add,dom,epi,mix}.json`, five cohorts each. Gains over cov+PC:
+
+| Arm | +SNP-screen-NA | +SNP-screen-PAIR | PAIR − NA, t95 | ORACLE-NA | gap to ORACLE-NA closed | precision, top 75 |
+|---|---|---|---|---|---|---|
+| ADD | +0.1501 | +0.1501 | −0.0000 | +0.1429 | — | — (none planted) |
+| DOM | +0.1536 | +0.1536 | −0.0000 | +0.1451 | — | — (none planted) |
+| EPI | +0.0523 | +0.1320 | **+0.0798 [+0.0745, +0.0850]** | +0.1475 | 84 % | 0.904 (chance 0.0017) |
+| MIX | +0.0884 | +0.1369 | +0.0485 [+0.0463, +0.0507] | +0.1477 | 82 % | 0.853 |
+
+Every check passes: P1 (permuted −0.0016 to −0.0017, no CI above 0) and P2 (null share
+−0.0018) in all four arms; P3 on ADD and DOM, where validation chose zero pairs in every
+cohort; P4 on EPI and MIX; and the primary interval on EPI lies above 0.
+
+Against the expectations written in A9: the direction, the ordering (EPI > MIX) and the
+clean controls were as predicted. The size was not: the expectation was a gain "well
+short of the gap to ORACLE-NA", and the screen closed 84 % of it. The reason is visible
+in the stored diagnostics, and it limits what the result means: stage 1 kept 96 to 100 %
+of the causal SNPs, so 67 to 75 of the 75 planted pairs were reachable. That is easy on
+this panel, where SNPs are unlinked and each causal SNP also carries an additive effect
+large enough to rank it. On correlated real genotypes, with 100,000 SNPs and the causal
+ones possibly untyped, stage 1 will be harder, and this result does not say how much
+harder. The conclusion is therefore "a fixed two-stage pair screen recovers most planted
+interaction signal on the simulated panel without inventing any", not that interaction
+signal is recoverable in general. A replication on the 1000 Genomes mixed arm, with the
+method exactly as frozen in A9, is added to the runbook (R2.4) after seeing these
+results; it changes no parameter.
+
+Disclosure, a bug fixed after the run: the first version of the driver decided whether
+pairs were planted by whether the cohort stored any, and the DOM arm stores pairs with
+zero weight. It therefore applied P4 and the primary check to DOM and printed FAIL for
+both. A9 assigns DOM to P3 only. The classification was corrected to "epistasis share
+above zero", and DOM's checks were recomputed from the stored numbers; no number was
+rerun or changed, and the file says so in its `note` field.
+
+### A13 — results of A10 on the simulated mirror: the power explanation is supported, not yet decided
+
+`gpu/controls_na_mix_d5.json` (S150), `gpu/controls_na_mix_c300_d5.json` (S300):
+
+| Cell | ORACLE-NA | +SNP-screen-NA | A3-NA |
+|---|---|---|---|
+| S150, simulated, 150 causal, 5 dims | +0.144 | +0.084 | pass |
+| S300, simulated, 300 causal, 5 dims | +0.106 | +0.050 | pass |
+| K300, 1000 Genomes, 300 causal, 5 dims (A5) | +0.090 | +0.044 | fail |
+
+Doubling the causal SNPs costs ORACLE-NA 0.038 at the same planted share, more than the
+0.02 that A10 set as "clearly below", so the mirror supports the power explanation. It
+also apportions A5's shortfall: of the 0.054 between S150 and K300, about 0.038 is the
+causal count and 0.016 is what remains for real genotypes. All negative controls pass in
+both cells. The decisive cell, K150, needs the 1000 Genomes file and is in the runbook
+(R2.1); until it is run A5 stays a supported hypothesis, not a conclusion, and the 0.10
+threshold is unchanged.
+
+### A14 — results of A11 on the simulated panel: the machinery works
+
+`gpu/ancestry_transfer_sim.json`, three synthetic groups, three seeds, common training
+size 1,737. Screen gain over cov+PC on the same people, trained with their group (IN) and
+without it (OUT):
+
+| Group | n | IN | OUT | portability | ORACLE portability | permuted OUT |
+|---|---|---|---|---|---|---|
+| group0 | 1,075 | +0.187 | +0.209 | 1.12 | 1.11 | −0.001 |
+| group1 | 1,019 | +0.187 | +0.182 | 0.97 | 0.99 | −0.001 |
+| group2 | 1,024 | +0.186 | +0.178 | 0.95 | 1.04 | −0.001 |
+
+T1 and T2 pass for every group, and portability is at or above the expected 0.8, as
+predicted for unlinked SNPs whose groups differ only in allele frequency. A portability
+above 1 for group0 is within seed-to-seed noise; it means only that this check cannot
+see a loss of a few hundredths. This is a check of the code, not a finding: the question
+A11 asks needs linkage, and the 1000 Genomes runs (visible and hidden causal SNPs) are in
+the runbook (R2.2).

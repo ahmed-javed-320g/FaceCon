@@ -1,0 +1,211 @@
+{
+  "config": "config/real_match.yaml",
+  "seeds": [
+    20261016,
+    20261017,
+    20261018
+  ],
+  "hide_causal": false,
+  "preregistration": "PREREGISTRATION.md A11",
+  "summary": {
+    "group0": {
+      "name": "group0",
+      "n": 1075,
+      "estimable": true,
+      "in_+SNP-screen": 0.18661302475149058,
+      "out_+SNP-screen": 0.20881291965904647,
+      "in_ORACLE": 0.18802235253183217,
+      "out_ORACLE": 0.20911708589110223,
+      "out_permuted_screen": -0.0012673988214676687,
+      "portability_screen": 1.1189621942901313,
+      "portability_oracle": 1.1121926891947527
+    },
+    "group1": {
+      "name": "group1",
+      "n": 1019,
+      "estimable": true,
+      "in_+SNP-screen": 0.186893217508912,
+      "out_+SNP-screen": 0.1817397657283207,
+      "in_ORACLE": 0.18903708244709275,
+      "out_ORACLE": 0.18739112634940744,
+      "out_permuted_screen": -0.0009535949137871683,
+      "portability_screen": 0.972425688586877,
+      "portability_oracle": 0.9912929459322036
+    },
+    "group2": {
+      "name": "group2",
+      "n": 1024,
+      "estimable": true,
+      "in_+SNP-screen": 0.1863138680401629,
+      "out_+SNP-screen": 0.17777373305541566,
+      "in_ORACLE": 0.18788616720345308,
+      "out_ORACLE": 0.19567687661304886,
+      "out_permuted_screen": -0.0004867568491794631,
+      "portability_screen": 0.9541626446029972,
+      "portability_oracle": 1.0414650504907026
+    }
+  },
+  "per_seed": {
+    "20261016:group0": {
+      "n": 1075,
+      "n_train": 1737,
+      "in_+SNP-screen": 0.18943441953428897,
+      "out_+SNP-screen": 0.2105099753854139,
+      "in_+SNP-screen_ci": [
+        0.18344278800034441,
+        0.1948946117242868
+      ],
+      "in_ORACLE": 0.19043138841314527,
+      "out_ORACLE": 0.20473799465412373,
+      "in_ORACLE_ci": [
+        0.18452032596418552,
+        0.19610644965538288
+      ],
+      "out_permuted_screen": -0.0006297122723781488
+    },
+    "20261016:group1": {
+      "n": 1019,
+      "n_train": 1737,
+      "in_+SNP-screen": 0.18378207877601904,
+      "out_+SNP-screen": 0.1791530361230932,
+      "in_+SNP-screen_ci": [
+        0.1776839139610245,
+        0.18962686755323935
+      ],
+      "in_ORACLE": 0.1858147379568016,
+      "out_ORACLE": 0.19264276361957444,
+      "in_ORACLE_ci": [
+        0.17997343283580133,
+        0.1915449465792995
+      ],
+      "out_permuted_screen": -0.002134124645050195
+    },
+    "20261016:group2": {
+      "n": 1024,
+      "n_train": 1737,
+      "in_+SNP-screen": 0.18112065819155732,
+      "out_+SNP-screen": 0.16469747034490695,
+      "in_+SNP-screen_ci": [
+        0.1753116787055381,
+        0.18700033400472654
+      ],
+      "in_ORACLE": 0.1823609185947912,
+      "out_ORACLE": 0.20293477221652714,
+      "in_ORACLE_ci": [
+        0.176456811650714,
+        0.18812382794227875
+      ],
+      "out_permuted_screen": -0.0009727535464997272
+    },
+    "20261017:group0": {
+      "n": 1025,
+      "n_train": 1746,
+      "in_+SNP-screen": 0.18580919917110827,
+      "out_+SNP-screen": 0.21953313468411118,
+      "in_+SNP-screen_ci": [
+        0.18051891446495366,
+        0.19157366249212068
+      ],
+      "in_ORACLE": 0.1872227903930222,
+      "out_ORACLE": 0.2223296984437907,
+      "in_ORACLE_ci": [
+        0.18177240799748334,
+        0.19280525726403414
+      ],
+      "out_permuted_screen": -0.0020814108163733913
+    },
+    "20261017:group1": {
+      "n": 1064,
+      "n_train": 1746,
+      "in_+SNP-screen": 0.1889747696995918,
+      "out_+SNP-screen": 0.17857614257956772,
+      "in_+SNP-screen_ci": [
+        0.18298415630950385,
+        0.1946376879265142
+      ],
+      "in_ORACLE": 0.1901744200522629,
+      "out_ORACLE": 0.17377812997319753,
+      "in_ORACLE_ci": [
+        0.1842660919641467,
+        0.19588875660711047
+      ],
+      "out_permuted_screen": -0.0006238184597676666
+    },
+    "20261017:group2": {
+      "n": 1029,
+      "n_train": 1746,
+      "in_+SNP-screen": 0.19006184519385533,
+      "out_+SNP-screen": 0.1999563094704076,
+      "in_+SNP-screen_ci": [
+        0.1852399215821151,
+        0.1957227220982539
+      ],
+      "in_ORACLE": 0.1912926233410549,
+      "out_ORACLE": 0.20734637451020246,
+      "in_ORACLE_ci": [
+        0.18644245730504658,
+        0.19699445648869446
+      ],
+      "out_permuted_screen": 0.0001186636198410862
+    },
+    "20261018:group0": {
+      "n": 1071,
+      "n_train": 1740,
+      "in_+SNP-screen": 0.1845954555490745,
+      "out_+SNP-screen": 0.19639564890761424,
+      "in_+SNP-screen_ci": [
+        0.17901037199316674,
+        0.18960465504736088
+      ],
+      "in_ORACLE": 0.18641287878932902,
+      "out_ORACLE": 0.20028356457539231,
+      "in_ORACLE_ci": [
+        0.18070666704052182,
+        0.19137534865028163
+      ],
+      "out_permuted_screen": -0.0010910733756514662
+    },
+    "20261018:group1": {
+      "n": 988,
+      "n_train": 1740,
+      "in_+SNP-screen": 0.18792280405112516,
+      "out_+SNP-screen": 0.18749011848230124,
+      "in_+SNP-screen_ci": [
+        0.18219225544383597,
+        0.19371325704110248
+      ],
+      "in_ORACLE": 0.1911220893322138,
+      "out_ORACLE": 0.19575248545545035,
+      "in_ORACLE_ci": [
+        0.18538551138911805,
+        0.1970701423271509
+      ],
+      "out_permuted_screen": -0.00010284163654364353
+    },
+    "20261018:group2": {
+      "n": 1059,
+      "n_train": 1740,
+      "in_+SNP-screen": 0.18775910073507604,
+      "out_+SNP-screen": 0.1686674193509325,
+      "in_+SNP-screen_ci": [
+        0.18207223683544552,
+        0.1938427086287178
+      ],
+      "in_ORACLE": 0.19000495967451317,
+      "out_ORACLE": 0.1767494831124169,
+      "in_ORACLE_ci": [
+        0.18412064697032474,
+        0.19598686755537795
+      ],
+      "out_permuted_screen": -0.0006061806208797482
+    }
+  },
+  "checks": {
+    "T1 group0: OUT permuted |mean screen gain| <= 0.005": true,
+    "T2 group0: IN ORACLE CI above 0 in every seed": true,
+    "T1 group1: OUT permuted |mean screen gain| <= 0.005": true,
+    "T2 group1: IN ORACLE CI above 0 in every seed": true,
+    "T1 group2: OUT permuted |mean screen gain| <= 0.005": true,
+    "T2 group2: IN ORACLE CI above 0 in every seed": true
+  }
+}

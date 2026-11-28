@@ -119,7 +119,8 @@ def make_data(cfg, seed, n=None, share=None):
     return dict(G=G.astype(np.float32), demo=demo, B=B, causal=gt.causal_snp_idx,
                 tr=np.sort(idx[:ntr]), va=np.sort(idx[ntr:ntr + nva]),
                 te=np.sort(idx[ntr + nva:]),
-                pairs=gt.interaction_pairs, arch=gt.genetic_architecture or {}, cfg=c, k=k)
+                pairs=gt.interaction_pairs, arch=gt.genetic_architecture or {}, cfg=c, k=k,
+                anc=np.asarray(anc))
 
 
 def arch_active(cfg):
@@ -176,7 +177,7 @@ def _ridge_fit_predict(Xtr, Ytr, Xs, alpha):
     return [X @ W for X in Xs]
 
 
-def ladder(D, do_pca256=True, permute_seed=None, hide_causal=False, na_rows=False):
+def ladder(D, do_pca256=True, permute_seed=None, hide_causal=False, na_rows=False, pair_rows=False):
     """Run the ladder on one dataset. Returns {row: test prediction} + truth.
 
     hide_causal: remove the causal SNPs from the features the models may use, so
@@ -278,6 +279,10 @@ def ladder(D, do_pca256=True, permute_seed=None, hide_causal=False, na_rows=Fals
         Xna[:, 0::2] = Zr[:, top]; Xna[:, 1::2] = het_resid(top)      # [a1, h1, a2, h2, ...]
         P["+SNP-screen-NA"], info["screen_na"] = tuned(Xna, [k for k in KS_NA if k <= Xna.shape[1]],
                                                        np.arange(Xna.shape[1]))
+        if pair_rows:                                         # PREREGISTRATION.md A9
+            from gpu.pair_screen import pair_row
+            P["+SNP-screen-PAIR"], info["screen_pair"] = pair_row(
+                Zr, Rb, Yn, base, B, tr, va, te, score, Xna, perm, resid_snps, D, hide_causal)
         del Xna
 
     if permute_seed is None:
