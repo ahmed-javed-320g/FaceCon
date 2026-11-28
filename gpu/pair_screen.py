@@ -50,8 +50,12 @@ def pair_row(Zr, Rb, Yn, base, B, tr, va, te, score, Xna, perm, resid_snps, D, h
 
     # features: products of the real people's residualised dosages, residualised on
     # cov+PC, then permuted with the same rows as every other SNP feature
-    Zreal = Zr if perm is None else Zr[np.argsort(perm)]
-    T = Zreal[:, sel[:, 0]] * Zreal[:, sel[:, 1]]
+    # only the selected columns are un-permuted: a full copy of Zr is ~2 GB on 1000 Genomes
+    Za, Zb = Zr[:, sel[:, 0]], Zr[:, sel[:, 1]]
+    if perm is not None:
+        inv = np.argsort(perm)
+        Za, Zb = Za[inv], Zb[inv]
+    T = Za * Zb
     T = resid_snps(_std(T, tr))
     if perm is not None:
         T = T[perm]
