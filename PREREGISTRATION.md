@@ -372,3 +372,123 @@ appearance model depends on has largely disappeared. FaceCon therefore reports t
 HIrisPlex-S component as integrated and reproducing the official calculator, and makes
 **no claim whatever about its accuracy on real people** -- not as a matter of scope, but
 because no open cohort remained on which to test it.
+
+---
+
+## FYP-II extensions, frozen 2026-11-28 before any of their results existed
+
+A9 to A11 are not corrections of the protocol above: they are three new analyses,
+specified here in full before their code had produced a single number. Everything in
+§1 to §3 applies to them unchanged. Disclosure: before freezing, one existing ladder
+run on `na_epi.yaml` seed 20261016 was repeated to time it (20 s); it printed only
+rows already reported in `gpu/controls_na_epi.json`. No pair-screen, power-mirror or
+ancestry-transfer number had been computed.
+
+### A9 — a screen that finds interacting pairs without being told them (`gpu/pair_screen.py`)
+
+Question: A2 showed that a per-SNP screen cannot reach SNP × SNP signal. Can a
+two-stage screen that searches for pairs itself recover part of it, without inventing
+signal where there is none?
+
+Method, fixed here:
+1. Stage 1: the existing 1-df screen ranks SNPs on the training split; the top
+   **K1 = 300** are kept.
+2. Stage 2: every pair among them (44,850 pairs) is scored on the training split by
+   Σ over the 50 dimensions of corr²(product, shape residual), where the product is of
+   the two SNPs' cov+PC-residualised, standardised dosages, and the residual is the
+   shape after cov+PC. The top **300** pairs are kept, ranked.
+3. Row `+SNP-screen-PAIR`: ridge on [the `+SNP-screen-NA` columns, then the top `p`
+   pair products], with `k` from the existing `KS_NA` grid, `p` from
+   **{0, 25, 75, 150, 300}** and alpha from `ALPHAS`, all chosen on validation only.
+   p = 0 nests `+SNP-screen-NA`, so the row can only add pairs if validation says so.
+4. The whole pipeline, both stages included, is re-run under genotype permutation and
+   under a null genetic share.
+
+Arms: ADD (`real_match.yaml`), DOM, EPI, MIX, five cohorts each (seeds 20261016 to
+20261020), the null share on the first three. Output: `gpu/pair_screen_<arm>.json`.
+
+Primary measure: per cohort, ΔR²(`+SNP-screen-PAIR`) − ΔR²(`+SNP-screen-NA`), on EPI.
+Reported as the mean over five cohorts with a 95% t interval.
+
+Checks, decided now:
+
+| Check | Rule |
+|---|---|
+| P1 (negative) | permuted genotypes: `+SNP-screen-PAIR` gains over cov+PC have no per-cohort 95% CI above 0 and \|mean\| ≤ 0.005, in every arm |
+| P2 (negative) | null share: \|mean ΔR²(`+SNP-screen-PAIR`)\| ≤ 0.01, in every arm |
+| P3 (false discovery) | ADD and DOM, where no pair is planted: \|mean(PAIR − NA)\| ≤ 0.01 |
+| P4 (positive, recovery) | EPI and MIX: precision of the top 75 pairs against the 75 planted pairs is at least 10× the chance rate (75 / 44,850 = 0.17 %) in every cohort |
+| Primary | EPI: the 95% t interval of PAIR − NA lies above 0 |
+
+Expected, written now: P1 to P3 pass. P4 passes on EPI, because the planted pairs
+are among the causal SNPs, which also carry additive effects and so reach stage 1.
+The primary gain is positive but well short of the gap to ORACLE-NA, because stage 1
+will miss some causal SNPs and each missed SNP loses every pair it is in. MIX gains
+less than EPI. If the primary interval includes 0 the conclusion is "a two-stage pair
+screen does not recover interaction signal at N = 3,118", stated as plainly as a
+positive one.
+
+### A10 — is A5's failed positive control a matter of power?
+
+A5 hypothesised that ORACLE-NA fell below 0.10 on the 1000 Genomes mixed arm because
+it estimates parameters for 300 causal SNPs, against 150 on the simulated panel. Two
+changes separate these: genotype source and causal count, and the kg arm also spreads
+each SNP over 5 of 50 dimensions. The test varies one factor at a time:
+
+| Cell | Genotypes | Causal SNPs | Dims per SNP | Config | Where |
+|---|---|---|---|---|---|
+| S150 | simulated | 150 | 5 | `na_mix_d5.yaml` | here |
+| S300 | simulated | 300 | 5 | `na_mix_c300_d5.yaml` | here |
+| K150 | 1000 Genomes | 150 | 5 | `kg_na_mix_c150.yaml` | GPU machine |
+| K300 | 1000 Genomes | 300 | 5 | existing `controls_kg_na_mix.json` | done (0.090) |
+| K300-S85 | 1000 Genomes | 300 | 5 | `kg_na_mix_split85.yaml`, train 0.85 / val 0.075 / test 0.075 | GPU machine |
+
+Each is run with `python -m gpu.controls`, five cohorts, and judged by the unchanged
+A3-NA rule (ORACLE-NA ≥ 0.10 and a screen CI > 0 in every cohort). The 0.10 literal is
+not moved.
+
+Reading, decided now: the power hypothesis is **supported** if K150 passes A3-NA,
+and is further supported if S300 falls clearly below S150 (by more than 0.02). It is
+**contradicted** if K150 also fails while S150 passes: then the cause is something
+about real genotypes (linkage, frequencies), not the count. K300-S85 is secondary:
+its test set is half the size, so its result is reported but does not decide the
+question by itself. Until K150 is run the hypothesis stays a hypothesis.
+
+### A11 — does a model trained without an ancestry transfer to it? (`gpu/ancestry_transfer.py`)
+
+Question: real face-genetics cohorts are mostly European. On real 1000 Genomes
+genotypes, with the same planted effects in every population, how much of the
+genetic gain survives when the test population's ancestry was absent from training?
+Because effects are identical by construction, any loss comes only from differences
+in allele frequency and linkage, which is the mechanism this can isolate. It says
+nothing about whether real effects differ between populations.
+
+Design: for each 1000 Genomes super-population g and each seed (3 seeds):
+- IN: five-fold split stratified by super-population over everyone; within the
+  training folds 15 % is held out for validation; g's members are scored when they
+  are in the test fold, so every member of g is scored once.
+- OUT: train and validate only on people not in g; score every member of g.
+- The training-set size is matched between IN and OUT by subsampling the larger.
+- Rows: cov+PC, `+SNP-screen`, ORACLE (true causal SNPs). Reported per group:
+  ΔR² over cov+PC for IN and OUT on the same people, and portability = OUT / IN.
+- Two modes: causal SNPs visible (`kg.yaml`), and hidden (`--hide-causal`), where
+  signal can only come through neighbours in linkage.
+
+Checks:
+
+| Check | Rule |
+|---|---|
+| T1 (negative) | OUT with permuted genotypes: \|mean ΔR²(`+SNP-screen`)\| ≤ 0.005 per group |
+| T2 (positive) | IN ORACLE ΔR² > 0 for every group with a 95% CI above 0 |
+
+Expected, written now: with causal SNPs visible, portability is high (≥ 0.7) in every
+group, because the right SNPs are in the features everywhere. With them hidden,
+portability falls, and most for AFR, whose shorter linkage makes neighbours poorer
+proxies. Each group has about 350 to 670 people, so per-group intervals will be wide;
+a group whose IN screen gain has a CI touching 0 is reported as "not estimable",
+without a portability ratio.
+
+The simulated panel (`real_match.yaml`, three synthetic groups, unlinked SNPs) is
+run here first as a check of the machinery only. With no linkage, hidden-causal mode
+is meaningless and is not run; portability there is expected to be high (≥ 0.8),
+because the only difference between groups is allele frequency.
