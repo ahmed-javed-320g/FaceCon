@@ -688,3 +688,11 @@ Expected, written now:
    few SNPs when a smaller or less diverse group is held out.
 5. Simulated panel: identical to A14 to printed precision, if no simulated SNP falls
    below MAF 0.01 in any training set (a regression check of the new code path).
+
+Result of A18 on the simulated panel (`gpu/ancestry_transfer_sim_maf01.json`): the
+condition of expectation 5 did not hold. The panel has a few rare SNPs, so each run
+dropped 7 to 26 SNPs, up to 3 of them causal. The results are therefore not identical
+to A14, but they are close: screen gains moved by at most 0.0003, ORACLE gains by at
+most 0.004, portabilities by at most 0.02, and T1 and T2 pass for every group. The new
+code path behaves as intended when it removes only a handful of SNPs. The 1000 Genomes
+runs, which decide A18, are R3 in the runbook.

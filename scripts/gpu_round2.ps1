@@ -1,4 +1,4 @@
-# GPU round 2 (PREREGISTRATION.md A10, A11, A9 replication). Run from the project root:
+# GPU rounds 2 and 3 (PREREGISTRATION.md A10, A11, A9 replication, A18). Run from the project root:
 #
 #     powershell -ExecutionPolicy Bypass -File scripts\gpu_round2.ps1
 #     powershell -ExecutionPolicy Bypass -File scripts\gpu_round2.ps1 -Steps k150,pair
@@ -8,7 +8,7 @@
 # it stopped. A non-zero exit from any of the three drivers means a pre-registered check FAILED: that is
 # a result, not a crash, and the script carries on. At the end everything to bring back is
 # zipped into round2_results.zip.
-param([string[]]$Steps = @("k150", "pair", "transfer", "transfer_hidden", "split85"))
+param([string[]]$Steps = @("k150", "pair", "transfer", "transfer_hidden", "split85", "transfer_maf", "transfer_hidden_maf"))
 
 $ErrorActionPreference = "Continue"
 $env:PYTHONUNBUFFERED = "1"
@@ -26,6 +26,8 @@ $plan = [ordered]@{
   "transfer"        = @{ out = "gpu\ancestry_transfer_kg.json";         args = @("-m", "gpu.ancestry_transfer", "--config", "config/kg.yaml", "--out", "gpu/ancestry_transfer_kg.json") }
   "transfer_hidden" = @{ out = "gpu\ancestry_transfer_kg_hidden.json";  args = @("-m", "gpu.ancestry_transfer", "--config", "config/kg.yaml", "--hide-causal", "--out", "gpu/ancestry_transfer_kg_hidden.json") }
   "split85"         = @{ out = "gpu\controls_kg_na_mix_split85.json";  args = @("-m", "gpu.controls", "--config", "config/kg_na_mix_split85.yaml", "--out", "gpu/controls_kg_na_mix_split85.json") }
+  "transfer_maf"        = @{ out = "gpu\ancestry_transfer_kg_maf01.json";        args = @("-m", "gpu.ancestry_transfer", "--config", "config/kg.yaml", "--min-train-maf", "0.01", "--out", "gpu/ancestry_transfer_kg_maf01.json") }
+  "transfer_hidden_maf" = @{ out = "gpu\ancestry_transfer_kg_hidden_maf01.json"; args = @("-m", "gpu.ancestry_transfer", "--config", "config/kg.yaml", "--hide-causal", "--min-train-maf", "0.01", "--out", "gpu/ancestry_transfer_kg_hidden_maf01.json") }
 }
 
 Write-Host "Preflight: the new tests"
@@ -53,6 +55,6 @@ $summary | Set-Content logs_round2\summary.txt
 Write-Host "`n==== SUMMARY ===="; $summary | ForEach-Object { Write-Host $_ }
 
 $bring = @($plan.Values | ForEach-Object { $_.out } | Where-Object { Test-Path $_ }) + @("logs_round2")
-if (Test-Path round2_results.zip) { Remove-Item round2_results.zip }
-Compress-Archive -Path $bring -DestinationPath round2_results.zip
-Write-Host "`nBring back: $root\round2_results.zip"
+$zipname = "results_" + (Get-Date -Format "yyyyMMdd_HHmm") + ".zip"
+Compress-Archive -Path $bring -DestinationPath $zipname
+Write-Host "`nBring back: $root\$zipname"

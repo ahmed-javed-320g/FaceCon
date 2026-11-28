@@ -155,7 +155,7 @@
 
 {\small\setstretch{1.1}\setlength{\LTpre}{6pt}\setlength{\LTpost}{0pt}
 \begin{longtable}{|P{0.9cm}|P{9.3cm}|P{1.9cm}|P{1.9cm}|}
-\caption{The complete automated test suite. All 48 test cases passed in the final run.}\label{tab:tcall}\\
+\caption{The complete automated test suite. All 49 test cases passed in the final run.}\label{tab:tcall}\\
 \hline
 \textbf{No.} & \textbf{What the test verifies} & \textbf{Type} & \textbf{Detailed in} \\ \hline
 \endfirsthead
@@ -207,5 +207,6 @@ T45 & The pair scorer ranks a planted SNP $\times$ SNP product first among all p
 T46 & The pair row's grid includes zero pairs, so it can only add pairs that validation supports & Unit & --- \\ \hline
 T47 & The pair screen runs end to end on a small cohort and on its permuted genotypes & Integration & --- \\ \hline
 T48 & Ancestry-transfer splits never train on the held-out group, score everyone once and match training sizes & Control & --- \\ \hline
+T49 & The training-frequency filter drops SNPs that do not vary in training and re-indexes the causal SNPs correctly & Unit & --- \\ \hline
 \end{longtable}
 }

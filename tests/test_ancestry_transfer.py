@@ -17,3 +17,16 @@ def test_plan_splits():
         assert not (set(tr) & set(va) or set(tr) & set(te) or set(va) & set(te))
     for tr, va, te, (_, g) in outs:
         assert (anc[tr] != g).all() and (anc[va] != g).all() and (anc[te] == g).all()
+
+
+def test_maf_filter_drops_invariant_snps_and_remaps_causal():
+    from gpu.ancestry_transfer import maf_filter
+    G = np.zeros((10, 6), np.float32)
+    G[:, 1] = [0, 1, 0, 2, 1, 0, 1, 0, 0, 1]         # varies in training
+    G[8:, 2] = 2                                      # varies only outside training
+    G[:, 4] = [1] * 10                                # MAF 0.5
+    G[:, 5] = [2] * 9 + [1]                           # MAF 0.05 overall, 0 on the training rows
+    tr = np.arange(8)
+    keep, c = maf_filter(G, np.array([1, 2, 4, 5]), tr, 0.01)
+    assert keep.tolist() == [1, 4]
+    assert c.tolist() == [0, 1]                       # causal 1 -> col 0, causal 4 -> col 1

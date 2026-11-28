@@ -183,7 +183,7 @@ fails, the later steps do not depend on it except where noted.
 
 ```bash
 git pull
-python -m pytest -q                 # expect 48 passed
+python -m pytest -q                 # expect 49 passed
 ```
 
 ## 1. The mixed architecture on real genotypes (~30 min)
@@ -346,3 +346,18 @@ git add gpu/controls_kg_na_mix_c150.json gpu/controls_kg_na_mix_split85.json \
 git commit -m "GPU round 2: A10 K150/K300-S85, A11 on 1000 Genomes"
 git push
 ```
+
+---
+
+# GPU round 3: A18, the AFR fix (frozen 2026-11-29)
+
+Extract the update zip over the project folder, then:
+
+```powershell
+cd D:\FaceCon\facecon_gpu_package\facecon_gpu
+powershell -ExecutionPolicy Bypass -File scripts\gpu_round2.ps1 -Steps transfer_maf,transfer_hidden_maf
+```
+
+About 25 minutes in total. It writes `gpu/ancestry_transfer_kg_maf01.json` and
+`gpu/ancestry_transfer_kg_hidden_maf01.json`, and zips them as `results_<date>_<time>.zip`.
+A18 is confirmed if AFR passes T1 in both modes and its OUT ORACLE gain is positive.

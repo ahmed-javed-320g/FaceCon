@@ -14,6 +14,9 @@ allele-frequency and linkage differences.
     python -m gpu.ancestry_transfer --config config/kg.yaml --out gpu/ancestry_transfer_kg.json
     python -m gpu.ancestry_transfer --config config/kg.yaml --hide-causal \
         --out gpu/ancestry_transfer_kg_hidden.json
+    # A18: the same with a per-run training-frequency filter (fixes the AFR defect of A17)
+    python -m gpu.ancestry_transfer --config config/kg.yaml --min-train-maf 0.01 \
+        --out gpu/ancestry_transfer_kg_maf01.json
 
 Simulated faces throughout: every number is a property of the pipeline.
 """
@@ -66,17 +69,34 @@ def plan_splits(anc, seed):
     return runs, n_tr
 
 
+def maf_filter(G, causal, tr, min_maf):
+    """A18: keep SNPs whose minor-allele frequency on the training rows is >= min_maf.
+
+    Returns (kept column indices, causal indices remapped into the kept columns).
+    A causal SNP that fails the rule is dropped: its weight cannot be estimated.
+    """
+    p = G[tr].mean(0) / 2.0
+    keep = np.where(np.minimum(p, 1.0 - p) >= min_maf)[0]
+    pos = -np.ones(G.shape[1], int)
+    pos[keep] = np.arange(len(keep))
+    c = pos[np.asarray(causal)]
+    return keep, c[c >= 0]
+
+
 def main():
     from gpu.controls import load_config, make_data, ladder, r2, boot_ci
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
     ap.add_argument("--seeds", type=int, default=3)
     ap.add_argument("--hide-causal", action="store_true")
+    ap.add_argument("--min-train-maf", type=float, default=None,
+                    help="A18: per run, keep SNPs with training-row MAF >= this (default: no filter)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     cfg = load_config(a.config)
     seeds = [int(cfg["seed"]) + i for i in range(a.seeds)]
     per = {}                                              # (seed, g) -> metrics
+    dropped = {}                                          # A18: (seed, kind, key) -> (SNPs, causal SNPs)
     t0 = time.time()
     names = None
     for s in seeds:
@@ -89,6 +109,11 @@ def main():
         pout, pperm = {}, {}
         for tr, va, te, (kind, key) in runs:
             Dx = dict(D, tr=tr, va=va, te=te)
+            if a.min_train_maf is not None:                   # A18
+                keep, ckept = maf_filter(D["G"], D["causal"], tr, a.min_train_maf)
+                Dx.update(G=D["G"][:, keep], causal=ckept)
+                dropped[(s, kind, key)] = (int(D["G"].shape[1] - len(keep)),
+                                           int(len(D["causal"]) - len(ckept)))
             P, _, _ = ladder(Dx, do_pca256=False, hide_causal=a.hide_causal)
             if kind == "IN":
                 for r in ROWS:
@@ -97,8 +122,12 @@ def main():
                 pout[key] = P
                 Pp, _, _ = ladder(Dx, do_pca256=False, permute_seed=s, hide_causal=a.hide_causal)
                 pperm[key] = Pp
-            print(f"seed {s} {kind} {names[key] if kind == 'OUT' else key} ({time.time()-t0:.0f}s)",
+            extra = ""
+            if (s, kind, key) in dropped:
+                extra = f"  dropped {dropped[(s, kind, key)][0]} SNPs, {dropped[(s, kind, key)][1]} causal"
+            print(f"seed {s} {kind} {names[key] if kind == 'OUT' else key} ({time.time()-t0:.0f}s){extra}",
                   flush=True)
+            del Dx
         for g in groups:
             m = np.where(anc == g)[0]
             bt = D["B"][m]
@@ -127,7 +156,7 @@ def main():
         checks[f"T1 {names[g]}: OUT permuted |mean screen gain| <= 0.005"] = bool(abs(row["out_permuted_screen"]) <= 0.005)
         checks[f"T2 {names[g]}: IN ORACLE CI above 0 in every seed"] = bool(all(r["in_ORACLE_ci"][0] > 0 for r in recs))
 
-    print(f"\n{a.config}  hide_causal={a.hide_causal}  seeds={seeds}  common n_train={per[(seeds[0], groups[0])]['n_train']}")
+    print(f"\n{a.config}  hide_causal={a.hide_causal}  min_train_maf={a.min_train_maf}  seeds={seeds}  common n_train={per[(seeds[0], groups[0])]['n_train']}")
     print(f"  {'group':7s} {'n':>5s} {'screen IN':>10s} {'OUT':>8s} {'port':>6s} {'oracle IN':>10s} {'OUT':>8s} {'port':>6s} {'perm OUT':>9s}")
     for nm, r in summary.items():
         ps = f"{r['portability_screen']:.2f}" if r["portability_screen"] is not None else "n.e."
@@ -137,6 +166,9 @@ def main():
     for k, v in checks.items():
         print(f"  {'PASS' if v else 'FAIL':5s} {k}")
     out = {"config": a.config, "seeds": seeds, "hide_causal": a.hide_causal,
+           "min_train_maf": a.min_train_maf,
+           "dropped_snps_causal": {f"{s}:{k}:{names[g] if k == 'OUT' else g}": v
+                                   for (s, k, g), v in dropped.items()},
            "preregistration": "PREREGISTRATION.md A11",
            "summary": summary, "per_seed": {f"{s}:{names[g]}": v for (s, g), v in per.items()},
            "checks": checks}
