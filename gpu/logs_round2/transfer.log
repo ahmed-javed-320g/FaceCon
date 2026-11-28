@@ -1,0 +1,49 @@
+seed 20261016 IN 0 (14s)
+seed 20261016 IN 1 (27s)
+seed 20261016 IN 2 (39s)
+seed 20261016 IN 3 (52s)
+seed 20261016 IN 4 (64s)
+seed 20261016 OUT AFR (89s)
+seed 20261016 OUT AMR (113s)
+seed 20261016 OUT EAS (138s)
+seed 20261016 OUT EUR (162s)
+seed 20261016 OUT SAS (186s)
+seed 20261017 IN 0 (199s)
+seed 20261017 IN 1 (212s)
+seed 20261017 IN 2 (224s)
+seed 20261017 IN 3 (236s)
+seed 20261017 IN 4 (249s)
+seed 20261017 OUT AFR (273s)
+seed 20261017 OUT AMR (298s)
+seed 20261017 OUT EAS (322s)
+seed 20261017 OUT EUR (347s)
+seed 20261017 OUT SAS (372s)
+seed 20261018 IN 0 (385s)
+seed 20261018 IN 1 (397s)
+seed 20261018 IN 2 (410s)
+seed 20261018 IN 3 (422s)
+seed 20261018 IN 4 (435s)
+seed 20261018 OUT AFR (459s)
+seed 20261018 OUT AMR (483s)
+seed 20261018 OUT EAS (508s)
+seed 20261018 OUT EUR (533s)
+seed 20261018 OUT SAS (557s)
+
+config/kg.yaml  hide_causal=False  seeds=[20261016, 20261017, 20261018]  common n_train=1609
+  group       n  screen IN      OUT   port  oracle IN      OUT   port  perm OUT
+  AFR       680    +0.1121  -0.1393  -1.24    +0.1320  -0.8731  -6.61   -0.0118
+  AMR       351    +0.1240  +0.1297   1.05    +0.1402  +0.1356   0.97   -0.0002
+  EAS       506    +0.1184  +0.1769   1.49    +0.1271  +0.1524   1.20   -0.0011
+  EUR       525    +0.1205  +0.1265   1.05    +0.1305  +0.1247   0.95   -0.0003
+  SAS       511    +0.1289  +0.1523   1.18    +0.1380  +0.1365   0.99   -0.0026
+  FAIL  T1 AFR: OUT permuted |mean screen gain| <= 0.005
+  PASS  T2 AFR: IN ORACLE CI above 0 in every seed
+  PASS  T1 AMR: OUT permuted |mean screen gain| <= 0.005
+  PASS  T2 AMR: IN ORACLE CI above 0 in every seed
+  PASS  T1 EAS: OUT permuted |mean screen gain| <= 0.005
+  PASS  T2 EAS: IN ORACLE CI above 0 in every seed
+  PASS  T1 EUR: OUT permuted |mean screen gain| <= 0.005
+  PASS  T2 EUR: IN ORACLE CI above 0 in every seed
+  PASS  T1 SAS: OUT permuted |mean screen gain| <= 0.005
+  PASS  T2 SAS: IN ORACLE CI above 0 in every seed
+saved gpu/ancestry_transfer_kg.json

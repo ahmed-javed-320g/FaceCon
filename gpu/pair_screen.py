@@ -162,8 +162,9 @@ def main():
            "checks": checks, "nonadditive_config": bool(arch_active(cfg))}
     json.dump(out, open(a.out, "w"), indent=2)
     print(f"saved {a.out}")
+    return 0 if all(checks.values()) else 1     # like gpu.controls: a failed check is exit 1
 
 
 if __name__ == "__main__":
     sys.path.insert(0, ".")
-    main()
+    sys.exit(main())

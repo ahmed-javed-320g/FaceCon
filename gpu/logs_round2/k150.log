@@ -1,0 +1,40 @@
+seed 20261016: done (78s)  screen={'k': 150, 'alpha': 1000.0}  screen_na={'k': 300, 'alpha': 1000.0}
+seed 20261017: done (154s)  screen={'k': 150, 'alpha': 1000.0}  screen_na={'k': 300, 'alpha': 1000.0}
+seed 20261018: done (230s)  screen={'k': 150, 'alpha': 1000.0}  screen_na={'k': 300, 'alpha': 1000.0}
+seed 20261019: done (307s)  screen={'k': 150, 'alpha': 1000.0}  screen_na={'k': 300, 'alpha': 1000.0}
+seed 20261020: done (383s)  screen={'k': 150, 'alpha': 1000.0}  screen_na={'k': 300, 'alpha': 1000.0}
+
+LADDER  test param-R2, mean +/- sd over 5 seeds  (planted genetic share 0.2)
+  mean          -0.003 +/- 0.001
+  cov           +0.195 +/- 0.015
+  cov+PC        +0.321 +/- 0.007
+  cov+labels    +0.330 +/- 0.006
+  +SNP-PCA256   +0.321 +/- 0.007
+  +SNP-screen   +0.365 +/- 0.010
+  ORACLE        +0.374 +/- 0.007
+  +SNP-screen-NA +0.387 +/- 0.007
+  ORACLE-NA     +0.447 +/- 0.006
+
+WHAT SNPs ADD beyond cov+PC (delta R2)
+  +SNP-PCA256 (what deep models saw) -0.001
+  +SNP-screen                         +0.043   per-seed 95% CIs: [+0.040,+0.051] [+0.034,+0.046] [+0.042,+0.052] [+0.042,+0.052] [+0.032,+0.043]
+  ORACLE (true causal SNPs)           +0.053
+  NEG permuted genotypes              -0.001   per-seed 95% CIs: [-0.001,+0.000] [-0.001,+0.000] [-0.002,-0.000] [-0.001,-0.000] [-0.001,-0.000]
+  NEG genetic share = 0               -0.001
+  -- non-additive-aware rows --
+  +SNP-screen-NA (2-df)               +0.066   per-seed 95% CIs: [+0.060,+0.073] [+0.061,+0.075] [+0.055,+0.068] [+0.066,+0.078] [+0.053,+0.066]
+  ORACLE-NA (correct coding)          +0.126
+  NEG permuted, +SNP-screen-NA        -0.002
+  NEG genetic share = 0, +SNP-screen-NA-0.001
+  NEG genetic share = 0, ORACLE-NA    -0.003
+
+ACCEPTANCE  (non-additive: the dosage-only A3 is reported, A3-NA is required)
+  PASS      A1 permuted genotypes give no gain: no CI above 0 and |mean delta| <= 0.005
+  PASS      A2 null-share |delta| <= 0.01
+  info: no  A3 positive control: ORACLE delta >= 0.10 and screen CI > 0 (all seeds)
+  PASS      A4 splits disjoint
+  PASS      A1-NA permuted genotypes give no gain on +SNP-screen-NA: no CI above 0 and |mean delta| <= 0.005
+  PASS      A2-NA null-share |delta| <= 0.01 on +SNP-screen-NA and ORACLE-NA
+  PASS      A3-NA positive control: ORACLE-NA delta >= 0.10 and max(+SNP-screen, +SNP-screen-NA) CI > 0 (all seeds)
+
+saved gpu/controls_kg_na_mix_c150.json

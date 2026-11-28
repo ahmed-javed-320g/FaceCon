@@ -1,0 +1,20 @@
+seed 20261016 (113s) PAIR-NA +0.0092 perm -0.0025 {'k': 300, 'p': 25, 'alpha': 1000.0, 'stage1_causal_recall': 0.38333333333333336, 'n_true_pairs': 150, 'true_pairs_reachable': 25, 'precision_top75': 0.2, 'chance_rate': 0.0033444816053511705}
+seed 20261017 (223s) PAIR-NA -0.0256 perm -0.0016 {'k': 300, 'p': 25, 'alpha': 3000.0, 'stage1_causal_recall': 0.42333333333333334, 'n_true_pairs': 150, 'true_pairs_reachable': 24, 'precision_top75': 0.13333333333333333, 'chance_rate': 0.0033444816053511705}
+seed 20261018 (334s) PAIR-NA +0.0131 perm -0.0014 {'k': 300, 'p': 25, 'alpha': 1000.0, 'stage1_causal_recall': 0.37, 'n_true_pairs': 150, 'true_pairs_reachable': 36, 'precision_top75': 0.25333333333333335, 'chance_rate': 0.0033444816053511705}
+seed 20261019 (447s) PAIR-NA +0.0000 perm -0.0010 {'k': 300, 'p': 0, 'alpha': 3000.0, 'stage1_causal_recall': 0.38666666666666666, 'n_true_pairs': 150, 'true_pairs_reachable': 27, 'precision_top75': 0.2, 'chance_rate': 0.0033444816053511705}
+seed 20261020 (559s) PAIR-NA +0.0000 perm -0.0013 {'k': 300, 'p': 0, 'alpha': 3000.0, 'stage1_causal_recall': 0.4166666666666667, 'n_true_pairs': 150, 'true_pairs_reachable': 34, 'precision_top75': 0.2, 'chance_rate': 0.0033444816053511705}
+
+config/kg_na_mix.yaml: gain over cov+PC, mean over 5 cohorts
+  +SNP-screen       +0.0266
+  +SNP-screen-NA    +0.0439
+  +SNP-screen-PAIR  +0.0433
+  ORACLE            +0.0379
+  ORACLE-NA         +0.0897
+  PAIR - NA         -0.0006  t95 [-0.0194, +0.0181]
+  permuted PAIR     -0.0015   null-share PAIR -0.0017
+  precision top75   0.197  (chance 0.0033); reachable pairs 29.2/150
+  PASS  P1 permuted: no CI above 0 and |mean| <= 0.005
+  PASS  P2 null share: |mean| <= 0.01
+  PASS  P4 precision of top 75 >= 10x chance in every cohort
+  FAIL  Primary: t interval of PAIR - NA above 0 (decisive on EPI)
+saved gpu/pair_screen_kg_mix.json

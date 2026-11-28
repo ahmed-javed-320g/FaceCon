@@ -565,3 +565,94 @@ above 1 for group0 is within seed-to-seed noise; it means only that this check c
 see a loss of a few hundredths. This is a check of the code, not a finding: the question
 A11 asks needs linkage, and the 1000 Genomes runs (visible and hidden causal SNPs) are in
 the runbook (R2.2).
+
+---
+
+## GPU round 2 results (1000 Genomes, run 2026-11-28 on the GPU machine)
+
+Files: `gpu/controls_kg_na_mix_c150.json`, `gpu/controls_kg_na_mix_split85.json`,
+`gpu/pair_screen_kg_mix.json`, `gpu/ancestry_transfer_kg.json`,
+`gpu/ancestry_transfer_kg_hidden.json`; console logs in `gpu/logs_round2/`.
+
+Disclosure about the runner's summary: `scripts/gpu_round2.ps1` printed "all required
+checks pass" for the pair and transfer steps although both printed FAIL lines. The
+summary was built from exit codes, and `gpu.pair_screen` and `gpu.ancestry_transfer`
+exited 0 whatever their checks said. The checks themselves were computed and stored
+correctly. Both drivers now exit 1 when any check fails, as `gpu.controls` does. The
+logs are stored as printed, misleading summary lines included.
+
+### A15 — A10 decided: A5's failure was a matter of power
+
+| Cell | ORACLE-NA | +SNP-screen-NA | A3-NA |
+|---|---|---|---|
+| S150, simulated, 150 causal (A13) | +0.144 | +0.084 | pass |
+| **K150, 1000 Genomes, 150 causal** | **+0.126** | +0.066 | **pass** |
+| S300, simulated, 300 causal (A13) | +0.106 | +0.050 | pass |
+| K300, 1000 Genomes, 300 causal (A5) | +0.090 | +0.044 | fail |
+| K300-S85, 1000 Genomes, 300 causal, train 0.85 | +0.097 | +0.052 | fail |
+
+By the reading fixed in A10, K150 passing **supports** the power hypothesis: with 150
+causal SNPs the real-genotype arm passes the unchanged 0.10 threshold, with every
+negative control passing (permuted −0.001 and −0.002, null share −0.001 to −0.003).
+The two factors are also nearly additive: real genotypes cost 0.018 at 150 causal SNPs
+and 0.016 at 300, and doubling the causal count costs 0.038 on simulated genotypes and
+0.036 on real ones. A5's failure is therefore explained by the doubled causal count,
+plus a small, consistent cost of real genotypes. K300-S85 (secondary, test set half
+the size) gains 0.007 from 21 % more training people and still fails: a larger split
+alone does not rescue the 300-SNP arm. The 0.10 literal was not moved.
+
+### A16 — A9 replication on real genotypes: the pair screen does not carry over
+
+`gpu/pair_screen_kg_mix.json`, the method exactly as frozen in A9:
+
+| Measure | Simulated MIX (A12) | 1000 Genomes MIX |
+|---|---|---|
+| stage 1 keeps causal SNPs | 98–100 % | 37–42 % |
+| planted pairs reachable | 71–75 of 75 | 24–36 of 150 |
+| precision of top 75 pairs (chance) | 0.85 (0.0017) | 0.20 (0.0033) |
+| PAIR − NA, t95 | +0.049 [+0.046, +0.051] | **−0.001 [−0.019, +0.018]** |
+
+P1 (permuted −0.0015), P2 (null −0.0017) and P4 (precision at least 40× chance in every
+cohort) pass. The primary-style interval for MIX includes 0: the screen still finds real
+pairs, but adds no prediction (validation chose 25 pairs in three cohorts and none in
+two). The cause is the one A12 warned of: among 100,000 correlated SNPs with 300 causal
+ones, stage 1 keeps only about 40 % of the causal SNPs, so about 80 % of the planted
+pairs can never be found. Conclusion: the A12 result holds on the simulated panel only;
+at N = 2,573 on real genotypes, a two-stage pair screen does not recover interaction
+signal.
+
+### A17 — A11 on 1000 Genomes: the AFR comparison is invalid, and the other four transfer fully
+
+Screen gain over cov+PC on the same people, trained with their super-population (IN)
+and without it (OUT); 3 seeds; common training size 1,609:
+
+| Group | n | causal visible: IN | OUT | portability | causal hidden: IN | OUT | portability | ORACLE portability | permuted OUT |
+|---|---|---|---|---|---|---|---|---|---|
+| AFR | 680 | +0.112 | −0.139 | **invalid** | +0.020 | +0.033 | **invalid** | −6.61 | **−0.012** |
+| AMR | 351 | +0.124 | +0.130 | 1.05 | +0.031 | +0.033 | 1.05 | 0.97 | −0.000 |
+| EAS | 506 | +0.118 | +0.177 | 1.49 | +0.034 | +0.045 | 1.31 | 1.20 | −0.001 |
+| EUR | 525 | +0.121 | +0.127 | 1.05 | +0.032 | +0.032 | 1.00 | 0.95 | −0.000 |
+| SAS | 511 | +0.129 | +0.152 | 1.18 | +0.035 | +0.040 | 1.15 | 0.99 | −0.003 |
+
+T2 passes for every group. T1 fails for AFR in both modes: with shuffled genotypes the
+OUT model scores −0.012, and the true-causal ORACLE scores between −0.57 and −1.28
+across seeds. A model with the true SNPs cannot do that much worse than the baseline
+unless its features have blown up, so the AFR rows are a defect of the pipeline, not a
+measurement of portability, and are reported as invalid. The likely cause is in
+`ladder` (`gpu/controls.py`, the line `mu, sd = G[tr].mean(0), G[tr].std(0) + 1e-6`):
+SNPs that do not vary in a training set without African genomes get a standard
+deviation near 1e-6, so a single African carrier receives a z-score near 10^6. This is
+a diagnosis from the code and the numbers, not yet confirmed by a rerun. A fix
+(dropping SNPs that are invariant, or nearly so, in the training set) would change
+`ladder`, and so must be pre-registered and run as a new analysis with all controls;
+it is not done here.
+
+For the four valid groups, against the expectations written in A11: with causal SNPs
+visible, portability is high in every group (1.05 to 1.49), **as expected**. With them
+hidden, it was expected to fall; it **did not** (1.00 to 1.31). So on this panel,
+genetic signal reached through linkage transferred as well as direct signal between
+AMR, EAS, EUR and SAS. The ratios above 1, largest for EAS, are not understood: with 3
+seeds and about 500 people per group they may be noise, and nothing here supports
+reading them as a gain from excluding a group. These results say nothing about real
+faces, or about whether real effects differ between populations, since the planted
+effects were identical in every group by construction.

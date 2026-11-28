@@ -1,0 +1,5 @@
+k150 : done, all required checks pass (8.2 min)
+pair : done, all required checks pass (12.2 min)
+transfer : done, all required checks pass (9.3 min)
+transfer_hidden : done, all required checks pass (10.9 min)
+split85 : done, a required check FAILED (exit 1) - this is a result (12.9 min)

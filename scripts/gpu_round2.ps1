@@ -5,7 +5,7 @@
 #
 # Every step writes a NEW file under gpu\ and a log under logs_round2\. A step whose output
 # already exists is skipped, so nothing committed is overwritten and a rerun resumes where
-# it stopped. A non-zero exit from gpu.controls means a pre-registered check FAILED: that is
+# it stopped. A non-zero exit from any of the three drivers means a pre-registered check FAILED: that is
 # a result, not a crash, and the script carries on. At the end everything to bring back is
 # zipped into round2_results.zip.
 param([string[]]$Steps = @("k150", "pair", "transfer", "transfer_hidden", "split85"))
