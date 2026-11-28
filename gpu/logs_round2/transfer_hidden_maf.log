@@ -1,0 +1,49 @@
+seed 20261016 IN 0 (23s)  dropped 1825 SNPs, 3 causal
+seed 20261016 IN 1 (51s)  dropped 1249 SNPs, 4 causal
+seed 20261016 IN 2 (72s)  dropped 1975 SNPs, 4 causal
+seed 20261016 IN 3 (92s)  dropped 1778 SNPs, 3 causal
+seed 20261016 IN 4 (112s)  dropped 1967 SNPs, 11 causal
+seed 20261016 OUT AFR (142s)  dropped 29882 SNPs, 95 causal
+seed 20261016 OUT AMR (181s)  dropped 1688 SNPs, 6 causal
+seed 20261016 OUT EAS (220s)  dropped 2145 SNPs, 11 causal
+seed 20261016 OUT EUR (259s)  dropped 2822 SNPs, 5 causal
+seed 20261016 OUT SAS (297s)  dropped 1874 SNPs, 1 causal
+seed 20261017 IN 0 (318s)  dropped 1608 SNPs, 6 causal
+seed 20261017 IN 1 (339s)  dropped 1616 SNPs, 6 causal
+seed 20261017 IN 2 (359s)  dropped 1693 SNPs, 4 causal
+seed 20261017 IN 3 (380s)  dropped 1559 SNPs, 7 causal
+seed 20261017 IN 4 (400s)  dropped 1794 SNPs, 4 causal
+seed 20261017 OUT AFR (431s)  dropped 29849 SNPs, 103 causal
+seed 20261017 OUT AMR (470s)  dropped 1624 SNPs, 6 causal
+seed 20261017 OUT EAS (509s)  dropped 2182 SNPs, 3 causal
+seed 20261017 OUT EUR (548s)  dropped 2927 SNPs, 8 causal
+seed 20261017 OUT SAS (587s)  dropped 1885 SNPs, 7 causal
+seed 20261018 IN 0 (609s)  dropped 2061 SNPs, 3 causal
+seed 20261018 IN 1 (629s)  dropped 1519 SNPs, 6 causal
+seed 20261018 IN 2 (649s)  dropped 1658 SNPs, 5 causal
+seed 20261018 IN 3 (670s)  dropped 1486 SNPs, 4 causal
+seed 20261018 IN 4 (690s)  dropped 1471 SNPs, 1 causal
+seed 20261018 OUT AFR (721s)  dropped 29876 SNPs, 92 causal
+seed 20261018 OUT AMR (760s)  dropped 1700 SNPs, 4 causal
+seed 20261018 OUT EAS (800s)  dropped 2172 SNPs, 2 causal
+seed 20261018 OUT EUR (838s)  dropped 2835 SNPs, 11 causal
+seed 20261018 OUT SAS (877s)  dropped 1868 SNPs, 4 causal
+
+config/kg.yaml  hide_causal=True  min_train_maf=0.01  seeds=[20261016, 20261017, 20261018]  common n_train=1609
+  group       n  screen IN      OUT   port  oracle IN      OUT   port  perm OUT
+  AFR       680    +0.0193  +0.0898   4.66    +0.1333  +0.1880   1.41   -0.0014
+  AMR       351    +0.0311  +0.0327   1.05    +0.1400  +0.1425   1.02   -0.0002
+  EAS       506    +0.0344  +0.0455   1.32    +0.1272  +0.1720   1.35   -0.0010
+  EUR       525    +0.0320  +0.0317   0.99    +0.1309  +0.1306   1.00   -0.0003
+  SAS       511    +0.0351  +0.0448   1.28    +0.1381  +0.1564   1.13   -0.0014
+  PASS  T1 AFR: OUT permuted |mean screen gain| <= 0.005
+  PASS  T2 AFR: IN ORACLE CI above 0 in every seed
+  PASS  T1 AMR: OUT permuted |mean screen gain| <= 0.005
+  PASS  T2 AMR: IN ORACLE CI above 0 in every seed
+  PASS  T1 EAS: OUT permuted |mean screen gain| <= 0.005
+  PASS  T2 EAS: IN ORACLE CI above 0 in every seed
+  PASS  T1 EUR: OUT permuted |mean screen gain| <= 0.005
+  PASS  T2 EUR: IN ORACLE CI above 0 in every seed
+  PASS  T1 SAS: OUT permuted |mean screen gain| <= 0.005
+  PASS  T2 SAS: IN ORACLE CI above 0 in every seed
+saved gpu/ancestry_transfer_kg_hidden_maf01.json

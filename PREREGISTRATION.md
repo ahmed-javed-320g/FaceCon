@@ -696,3 +696,51 @@ to A14, but they are close: screen gains moved by at most 0.0003, ORACLE gains b
 most 0.004, portabilities by at most 0.02, and T1 and T2 pass for every group. The new
 code path behaves as intended when it removes only a handful of SNPs. The 1000 Genomes
 runs, which decide A18, are R3 in the runbook.
+
+### A19 — results of A18 on 1000 Genomes: the defect is fixed, and the portability ratio is not a valid measure
+
+`gpu/ancestry_transfer_kg_maf01.json`, `gpu/ancestry_transfer_kg_hidden_maf01.json`
+(run 2026-11-29; logs in `gpu/logs_round2/`). T1 and T2 pass for every group in both
+modes.
+
+| Group | SNPs dropped, OUT | causal dropped, OUT (of 300) | visible: IN | OUT | portability | hidden: IN | OUT | portability | ORACLE IN | OUT |
+|---|---|---|---|---|---|---|---|---|---|---|
+| AFR | ~29,870 | 92–103 | +0.112 | +0.139 | 1.23 | +0.019 | +0.090 | 4.66 | +0.133 | +0.188 |
+| AMR | ~1,670 | 4–6 | +0.124 | +0.129 | 1.05 | +0.031 | +0.033 | 1.05 | +0.140 | +0.143 |
+| EAS | ~2,170 | 2–11 | +0.118 | +0.174 | 1.47 | +0.034 | +0.046 | 1.32 | +0.127 | +0.172 |
+| EUR | ~2,860 | 5–11 | +0.120 | +0.126 | 1.05 | +0.032 | +0.032 | 0.99 | +0.131 | +0.131 |
+| SAS | ~1,880 | 1–7 | +0.129 | +0.152 | 1.18 | +0.035 | +0.045 | 1.28 | +0.138 | +0.156 |
+
+IN runs dropped 1,250 to 2,060 SNPs and 1 to 11 causal SNPs each.
+
+Against the expectations written in A18:
+1. **Met.** AFR passes T1 in both modes (permuted −0.0014) and its OUT ORACLE gain is
+   positive. The diagnosis in A17 is confirmed: about 30,000 of the 100,000 SNPs, and
+   about a third of the causal ones, do not vary in the 1000 Genomes training set once
+   African genomes are left out.
+2. **Contradicted.** AFR with causal SNPs visible was expected to have the lowest
+   portability, below 0.9; it is 1.23, second highest.
+3. **Contradicted.** AFR hidden was expected to be lowest; it is 4.66, by far the highest.
+4. **Met.** AMR, EAS, EUR and SAS are within ±0.15 of A17 in both modes (the largest
+   change is SAS hidden, 1.15 to 1.28).
+
+What the contradiction shows. The AFR OUT ORACLE, which has lost about a third of its
+causal SNPs, scores a larger gain than the IN ORACLE that has nearly all of them (+0.188
+against +0.133), and gains above 1 grow with genetic distance from the training groups
+(AFR and EAS highest, EUR and AMR near 1). A model with less information cannot truly
+predict better, so the ratio is measuring something other than transfer. The likely
+cause is the denominator of every gain: cov+PC is refitted in each run, and in OUT its
+principal components never saw group g, so for a distant group the baseline captures
+less of the ancestry-related part of face shape and leaves more for the SNP rows to
+recover. A gain over a weaker baseline is larger without the genetic model being any
+better. The AFR OUT results also vary widely between seeds (ORACLE +0.056 to +0.302),
+which a stable measure would not.
+
+This explanation is not yet confirmed: the drivers stored only gains, not the absolute
+R² of each row, so the baseline's strength in IN and OUT cannot be compared from these
+files. What can be concluded: the training-frequency filter fixes the defect, but
+"gain over a run-specific baseline" is not a valid measure of ancestry transfer, so
+A11's portability ratios (A17 and here) are not reported as transfer results, for any
+group. A valid comparison holds the target and the people fixed and compares absolute
+accuracy: R² of the same row on the same people, IN against OUT. That needs a new
+pre-registered analysis and a rerun; it is not done here.
