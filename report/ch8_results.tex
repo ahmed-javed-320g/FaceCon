@@ -320,13 +320,13 @@ The first concerns the cost of the extra rows. Fitting dominance and interaction
 
 The second concerns the epistasis cohort. The screen was expected to beat the additive screen wherever the signal was not additive, and it does not. The reason is a property of the screen and not a fault in the data: its per-SNP score tests a genotype's own heterozygote deviation, so it has power against dominance and none against a product of two SNPs whose individual effects average out. On that cohort the extra column per SNP is noise, and it costs what the paragraph above measures. The pre-registered expectation was wrong to treat non-additive as a single case. That the signal is nonetheless there is settled by ORACLE-NA, which recovers $0.1475$ on the same cohort when it is told which pairs interact; what fails is finding the pairs, not representing them.
 
-No pair-aware screen was added in response. Designing a method after seeing which cohort defeated the existing one, and then reporting its success on that same cohort, would produce a number that means nothing. A screen over candidate pairs is named as future work in Chapter~\ref{ch:conclusion}, to be specified before it is run.
+No pair-aware screen was added in response at the time. Designing a method after seeing which cohort defeated the existing one, and then reporting its success on that same cohort, would produce a number that means nothing. A screen over candidate pairs was instead specified in full in the pre-registration before it was run, and Section~\ref{sec:res-pairs} reports it.
 
 \subsection{The Mixed Cohort on Real Genotypes}
 \label{sec:res-nonadd-real}
 The mixed arm was repeated on the 1000 Genomes genotypes, where SNPs are correlated and population structure is continuous, to see whether linkage changes the picture. The central comparison held. The oracle given additive codes gained $0.038$ over the covariates-and-components baseline and the oracle given the true codes and pairs gained $0.090$, so the additive model recovered 42 per cent of what the correct coding recovered, against 39 per cent on the simulated panel. The two-degree-of-freedom screen again beat the additive screen, gaining $0.044$ against $0.027$, and every negative control returned approximately zero.
 
-One pre-registered check failed, and it is reported as such. The protocol required the oracle given the true codes to gain at least $0.10$ wherever the architecture is not additive, as a positive control showing that the planted signal is strong enough to measure. On this cohort it gained $0.090$. The threshold was not lowered after the result was seen, and the numbers from this cohort are used only to compare its own rows with each other, never as a measure of how much signal real genotypes carry. The most likely cause is power: this cohort plants 300 causal SNPs where the simulated panel plants 150, from almost the same number of training subjects, so the correctly coded oracle must estimate about twice as many terms from the same data. That explanation has not been tested, and the plan in Chapter~\ref{ch:conclusion} includes the test that would settle it.
+One pre-registered check failed, and it is reported as such. The protocol required the oracle given the true codes to gain at least $0.10$ wherever the architecture is not additive, as a positive control showing that the planted signal is strong enough to measure. On this cohort it gained $0.090$. The threshold was not lowered after the result was seen, and the numbers from this cohort are used only to compare its own rows with each other, never as a measure of how much signal real genotypes carry. The most likely cause is power: this cohort plants 300 causal SNPs where the simulated panel plants 150, from almost the same number of training subjects, so the correctly coded oracle must estimate about twice as many terms from the same data. Section~\ref{sec:res-power} reports the test of that explanation, which supports it.
 
 \subsection{The Neural Models on Non-Additive Signal}
 \label{sec:res-nonadd-neural}
@@ -402,6 +402,58 @@ Over 12 such scans the mean vertex error is $0.498$ mm with no noise added, and 
 The control is what makes those numbers mean anything. A fitter that reported a small residual for any input would report a small residual on a real scan too, and that would be worthless. A mesh of per-vertex noise of the same overall size as a real face deviation was therefore handed to the same procedure: its residual is $2.280$ mm against $0.264$ mm for a real face, a factor of $8.6$, against a pre-registered requirement of five. The fitter can tell a face from something that is not one.
 
 Section~\ref{sec:impl-flame} records what this does not cover. The face model being fitted is the project's stand-in, not FLAME itself, so the numbers describe the fitting procedure rather than FLAME's accuracy, and expression, which only the real FLAME model carries, is not fitted at all. The earlier version of this code reported that 68 landmarks cannot constrain 50 shape modes; that claim was false, as a direct least-squares solve recovers the shape vector to within $10^{-5}$, and it has been removed along with the code that produced it.
+
+\section{Three Follow-Up Experiments}
+\label{sec:res-followup}
+Three questions left open by the sections above were taken up as new analyses. Each was written into the pre-registration, with its method, its expected outcome and the rule by which it would be judged, before any of its numbers existed, and each is reported below against what was expected, including where the expectation was wrong. As everywhere in this chapter, every face is simulated.
+
+\subsection{Finding Interacting Pairs Without Being Told Them}
+\label{sec:res-pairs}
+Section~\ref{sec:res-nonadd-honest} showed that a per-SNP screen cannot reach a signal carried by pairs of SNPs, and that the correctly specified oracle can, because it is told which pairs interact. The question is whether a screen can find the pairs itself. The method fixed in advance works in two stages. The first keeps the 300 SNPs ranked highest by the existing additive screen. The second scores every one of the $44{,}850$ pairs among them on the training data, by how strongly the product of the two genotypes correlates with the remaining shape, and keeps the best 300 pairs. The final model adds the top pairs to the two-degree-of-freedom features, with the number of pairs, including zero, chosen on the validation split, so it can only use pairs that validation supports. Both stages are repeated inside the shuffled-genotype and zero-share controls. Table~\ref{tab:res-pairs} gives the results.
+
+\begin{table}[!ht]
+\centering
+\caption{The two-stage pair screen. Gain in $R^2$ of adding pairs to the two-degree-of-freedom screen, mean over five cohorts with a 95\% $t$ interval, and how many planted pairs it could reach and found. Simulated faces.}
+\label{tab:res-pairs}
+\small\setstretch{1.15}
+\begin{tabular}{|P{3.0cm}|P{2.6cm}|P{2.3cm}|P{2.3cm}|P{2.3cm}|}
+\hline
+\textbf{Cohort} & \textbf{Pairs minus 2-df screen} & \textbf{Causal SNPs kept by stage 1} & \textbf{Planted pairs reachable} & \textbf{Precision of top 75} \\ \hline
+Additive, simulated & $0.000$ & --- & none planted & --- \\ \hline
+Dominance, simulated & $0.000$ & --- & none planted & --- \\ \hline
+Epistasis, simulated & $+0.080$ $[+0.075,+0.085]$ & 96--99\% & 67--72 of 75 & $0.90$ \\ \hline
+Mixed, simulated & $+0.049$ $[+0.046,+0.051]$ & 98--100\% & 71--75 of 75 & $0.85$ \\ \hline
+Mixed, real genotypes & $-0.001$ $[-0.019,+0.018]$ & 37--42\% & 24--36 of 150 & $0.20$ \\ \hline
+\end{tabular}
+\end{table}
+
+The controls behave as required in every cohort: shuffled genotypes and a zero genetic share both return about $-0.002$, and on the additive and dominance cohorts, where no pairs are planted, validation chose zero pairs every time, so the screen invented nothing. On the simulated epistasis cohort it closed 84 per cent of the gap between the two-degree-of-freedom screen and the oracle, and nine of every ten pairs it ranked highest were planted ones, against a chance rate of 1 in 600. That was more than the pre-registration expected, and the third column says why: on the simulated panel the first stage kept almost every causal SNP, because the SNPs are unlinked and each causal one also carries an additive effect large enough to rank it.
+
+The last row shows what happens without that advantage. On the 1000 Genomes genotypes, with 100{,}000 correlated SNPs and 300 causal ones, the first stage kept only about 40 per cent of the causal SNPs, so about four in five planted pairs could never be found, and the gain is zero. The screen still found real pairs, at about 60 times the chance rate, but not enough of them to improve prediction. The conclusion is therefore narrow. A fixed two-stage screen recovers most of a planted interaction signal on the simulated panel without inventing any, and does not recover it on real genotypes at this sample size, because finding the members of a pair, not representing the pair, is the bottleneck.
+
+\subsection{Testing the Power Explanation}
+\label{sec:res-power}
+Section~\ref{sec:res-nonadd-real} reported a failed positive control on the real-genotype mixed cohort, with the correctly coded oracle gaining $0.090$ against a required $0.10$, and attributed it to power, since that cohort spreads the planted share over 300 causal SNPs instead of 150. The test varies one factor at a time, with each SNP affecting five of the 50 shape dimensions in every cell, and judges each cell by the unchanged threshold.
+
+\begin{table}[!ht]
+\centering
+\caption{The power test. Gain in $R^2$ of the correctly coded oracle and of the two-degree-of-freedom screen over the baseline, mean over five cohorts, and whether the positive control passes its threshold of $0.10$.}
+\label{tab:res-powertest}
+\small\setstretch{1.15}
+\begin{tabular}{|P{2.6cm}|P{2.0cm}|P{1.6cm}|P{1.8cm}|P{2.2cm}|P{1.8cm}|}
+\hline
+\textbf{Genotypes} & \textbf{Causal SNPs} & \textbf{Training share} & \textbf{Oracle} & \textbf{2-df screen} & \textbf{Control} \\ \hline
+Simulated & 150 & 0.70 & $+0.144$ & $+0.084$ & pass \\ \hline
+Simulated & 300 & 0.70 & $+0.106$ & $+0.050$ & pass \\ \hline
+Real & 150 & 0.70 & $+0.126$ & $+0.066$ & pass \\ \hline
+Real & 300 & 0.70 & $+0.090$ & $+0.044$ & fail \\ \hline
+Real & 300 & 0.85 & $+0.097$ & $+0.052$ & fail \\ \hline
+\end{tabular}
+\end{table}
+
+The decisive row, real genotypes with 150 causal SNPs, passes, with every negative control at about zero, so the explanation is supported. Table~\ref{tab:res-powertest} also shows that the two factors combine almost additively: doubling the number of causal SNPs costs about $0.037$ on either kind of genotype, and real genotypes cost about $0.017$ at either count. A larger training share alone, the last row, gains $0.007$ and does not rescue the 300-SNP cohort. The threshold was not changed at any point.
+
+%%TRANSFER%%
 
 \section{Discussion}
 Table~\ref{tab:res-rq} summarises what this phase can and cannot say about each research question.
