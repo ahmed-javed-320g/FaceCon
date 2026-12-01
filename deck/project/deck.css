@@ -1,0 +1,32 @@
+section { background:#0a1119; color:#e8eef7; font-family:'Inter', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:36px; position:relative; }
+section.alt { background:#0e1a26; }
+section.statement { background:#36e3ff; color:#0a1119; justify-content:center; }
+h1, h2, h3, .big { font-family:'Space Grotesk', Arial, sans-serif; }
+h1 { font-size:132px; font-weight:700; line-height:1; letter-spacing:-2px; }
+h2 { font-size:64px; font-weight:700; line-height:1.1; letter-spacing:-1px; max-width:1500px; }
+h3 { font-size:32px; font-weight:600; line-height:1.2; color:#e8eef7; }
+p { font-size:30px; line-height:1.4; color:#bcd0e6; }
+li { font-size:30px; line-height:1.4; color:#bcd0e6; }
+.eyebrow { font-size:26px; letter-spacing:3px; color:#36e3ff; font-weight:600; }
+.lede { font-size:36px; line-height:1.35; color:#cdddee; max-width:1500px; }
+.small { font-size:24px; color:#9fb3c9; }
+.foot { position:absolute; left:128px; bottom:64px; width:1664px; display:flex; justify-content:space-between; font-size:24px; color:#7d93a9; }
+.cards { display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; }
+.cards.two { grid-template-columns:repeat(2, 1fr); }
+.card { background:#0e1a26; border:2px solid #1d3246; border-radius:14px; padding:36px; display:flex; flex-direction:column; gap:14px; }
+section.alt .card { background:#0a1119; }
+.card p { font-size:28px; }
+.card .big { font-size:84px; font-weight:700; line-height:1; color:#36e3ff; }
+.card .big.mint { color:#7cf6c0; }
+.card .big.amber { color:#ffcf6b; }
+.tag { font-size:24px; font-weight:600; color:#0a1119; background:#ffcf6b; padding:8px 14px; border-radius:6px; }
+.row { display:flex; gap:48px; align-items:flex-start; }
+.col { display:flex; flex-direction:column; gap:24px; }
+table { border-collapse:collapse; width:1664px; }
+th { font-size:26px; font-weight:600; color:#36e3ff; text-align:left; padding:16px 20px; border-bottom:2px solid #36e3ff; }
+td { font-size:28px; color:#e8eef7; padding:16px 20px; border-bottom:1px solid #1d3246; }
+td.num, th.num { text-align:right; font-family:'Space Grotesk', Arial, sans-serif; }
+.figure { background:#f4f6f8; border-radius:14px; padding:20px; }
+section.statement h2 { font-size:76px; color:#0a1119; max-width:1600px; }
+section.statement p { color:#14303f; font-size:36px; max-width:1500px; }
+section.statement .eyebrow { color:#0a1119; }

@@ -72,7 +72,7 @@ gpu/        training harness (MLP / Transformer / contrastive / diffusion),
 tests/      22 regression tests, incl. leakage and control checks
 app/        demonstrator (Explore / Results / Pipeline) and hologram reveal, built from the
             corrected pipeline by scripts/export_demo.py; deploy/ is an identical copy
-deck/       presentation slides  ** contain stale pre-audit claims — see below **
+deck/       final-evaluation slides (Slides artifact source: deck.json, deck.css, slides/)
 outputs/real_match/   the dataset behind the reported numbers (tracked for reproducibility)
 assets/ict/ derived ICT-FaceKit geometry (MIT, see assets/ict/ATTRIBUTION.md)
 ```
@@ -94,10 +94,10 @@ injected rather than invented:
 
 ## Known caveats
 
-1. **`deck/` is stale.** It still carries pre-audit claims (N=5,000; "SNPs add
-   ≈0"), which the audit showed were an artefact of our own feature pipeline. Do
-   not cite it; `EVALUATION.md` and `gpu/rq5_results.tex` supersede it. The
-   demonstrator in `app/` was rebuilt on the corrected pipeline and is current.
+1. **`deck/` was rebuilt on 2026-12-02** for the final evaluation from the current
+   results (the mid-term deck, with its pre-audit claims, is in git history only).
+   Its images are artifact assets (`/_blob/...`), so it renders in the published
+   Slides artifact, not from these files alone.
 2. **The colour component is untested on real people, and will stay that way.**
    The HIrisPlex-S coefficients were recovered by probing the official calculator
    and validated against it, and FaceCon fits nothing. The check against real

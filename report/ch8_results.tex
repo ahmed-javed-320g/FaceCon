@@ -405,7 +405,7 @@ Section~\ref{sec:impl-flame} records what this does not cover. The face model be
 
 \section{Three Follow-Up Experiments}
 \label{sec:res-followup}
-Three questions left open by the sections above were taken up as new analyses. Each was written into the pre-registration, with its method, its expected outcome and the rule by which it would be judged, before any of its numbers existed, and each is reported below against what was expected, including where the expectation was wrong. As everywhere in this chapter, every face is simulated.
+Three questions left open by the sections above were taken up as new analyses: whether interacting pairs can be found, whether a failed control was a matter of power, and how a model fares on an ancestry it was not trained on. Each was written into the pre-registration, with its method, its expected outcome and the rule by which it would be judged, before any of its numbers existed, and each is reported below against what was expected, including where the expectation was wrong. As everywhere in this chapter, every face is simulated.
 
 \subsection{Finding Interacting Pairs Without Being Told Them}
 \label{sec:res-pairs}
@@ -453,7 +453,31 @@ Real & 300 & 0.85 & $+0.097$ & $+0.052$ & fail \\ \hline
 
 The decisive row, real genotypes with 150 causal SNPs, passes, with every negative control at about zero, so the explanation is supported. Table~\ref{tab:res-powertest} also shows that the two factors combine almost additively: doubling the number of causal SNPs costs about $0.037$ on either kind of genotype, and real genotypes cost about $0.017$ at either count. A larger training share alone, the last row, gains $0.007$ and does not rescue the 300-SNP cohort. The threshold was not changed at any point.
 
-%%TRANSFER%%
+\subsection{Transfer to an Ancestry Left Out of Training}
+\label{sec:res-transfer}
+The target cohort and most published face-genetics studies are European, so a natural question is what happens to a model applied to an ancestry it never saw in training. On the 1000 Genomes genotypes, with the same planted effects in all five super-populations, each group was predicted twice on exactly the same people: once by models trained on folds that included the rest of that group, and once by a model trained only on the other four groups, with the training size matched between the two.
+
+Getting a valid answer took three runs, and the first two are reported because both found real problems. The first run produced impossible numbers for the African group: even shuffled genotypes moved its score. The cause was a scaling defect. About 30{,}000 of the 100{,}000 SNPs, including about a third of the causal ones, do not vary at all in a training set without African genomes, and dividing by their near-zero spread gave African genotypes enormous values. Keeping only SNPs that vary in each run's training data fixed this, and every control then passed. The second run showed that the measure itself was misleading: measured as a gain over the covariates-and-components baseline, a model that had lost a third of the causal SNPs appeared to do better on African genomes than one that had them all. That cannot be right, and the explanation, written down before the third run, was that the baseline is refitted in every run and becomes much weaker for a group it never saw. The third run compared absolute accuracy instead, and Table~\ref{tab:res-transfer} gives it.
+
+\begin{table}[!ht]
+\centering
+\caption{Absolute within-group test $R^2$ of each ancestry group's face shape, trained with the group (in) and without it (out), causal SNPs visible, mean over three seeds. Simulated faces, real genotypes.}
+\label{tab:res-transfer}
+\small\setstretch{1.15}
+\begin{tabular}{|P{2.0cm}|P{1.8cm}|P{1.8cm}|P{2.2cm}|P{2.2cm}|P{2.0cm}|}
+\hline
+\textbf{Group} & \textbf{Baseline in} & \textbf{Baseline out} & \textbf{+SNP-screen in} & \textbf{+SNP-screen out} & \textbf{SNPs added out} \\ \hline
+African & $0.208$ & $-1.150$ & $0.320$ & $-1.011$ & $+0.139$ \\ \hline
+American & $0.146$ & $-0.090$ & $0.269$ & $+0.039$ & $+0.129$ \\ \hline
+East Asian & $0.226$ & $-0.190$ & $0.344$ & $-0.015$ & $+0.174$ \\ \hline
+European & $0.216$ & $-0.108$ & $0.337$ & $+0.018$ & $+0.126$ \\ \hline
+South Asian & $0.219$ & $-0.092$ & $0.348$ & $+0.060$ & $+0.152$ \\ \hline
+\end{tabular}
+\end{table}
+
+Every expectation written before this run was met. An $R^2$ below zero means the predictions are worse than simply guessing the group's own average face, and without its ancestry in training every group falls to about zero or below, the African group far below: the models get a group's average face wrong, and ancestry components fitted on other groups cannot correct it. The SNPs still add between $0.13$ and $0.17$ to that weakened baseline, which is why the gains of the first two runs looked healthy, but nowhere near enough to recover the accuracy reached when the group is in training. With the causal SNPs hidden, every out-of-training value is lower still.
+
+This is a property of the pipeline on simulated faces, whose ancestry-related shape comes from the simulation, and not a claim about how real models transfer. What it gives FaceCon is a rule for the real data: a result measured only on the ancestries a model was trained on says nothing about any other, so every real-data claim must state which ancestries were in training. Since the 3DFN cohort is European, its results will be stated as results for European-ancestry faces.
 
 \section{Discussion}
 Table~\ref{tab:res-rq} summarises what this phase can and cannot say about each research question.

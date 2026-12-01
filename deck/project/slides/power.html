@@ -1,0 +1,12 @@
+<section id="power">
+<p class="eyebrow">Follow-up 2 · pre-registered</p>
+<h2>A failed check, explained and then tested</h2>
+<div class="cards">
+<div class="card"><p class="big amber">0.090</p><h3>Failed: 300 causal SNPs, real DNA</h3><p>The positive control needs at least 0.10. We did not lower the bar.</p></div>
+<div class="card"><p class="big mint">0.126</p><h3>Passes: 150 causal SNPs, real DNA</h3><p>Same planted share, fewer SNPs to estimate. Every negative control stays at zero.</p></div>
+<div class="card"><p class="big">≈ 0.037</p><h3>Cost of doubling the SNPs</h3><p>The same on simulated and real DNA. Real DNA itself costs a steady ≈ 0.017.</p></div>
+</div>
+<p>Conclusion: the earlier failure was a power problem, not a broken pipeline.</p>
+<div class="foot"><span>FaceCon · F26-082 · simulated faces</span><span>10</span></div>
+<aside>One of our checks failed on real DNA: the oracle needed to gain at least 0.10 and got 0.090. We didn’t lower the threshold. We guessed it was a power problem: that cohort spreads the signal over 300 SNPs instead of 150, with the same number of people. So we wrote a test in advance, changing one thing at a time. With 150 SNPs on real DNA it passes at 0.126. Doubling the SNPs costs about 0.037 on both kinds of DNA, and real DNA costs a steady 0.017 on top. The explanation holds.</aside>
+</section>

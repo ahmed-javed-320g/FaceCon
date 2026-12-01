@@ -1,30 +1,13 @@
-<section id="demo" data-section="Demonstration and future work" style="background:#0a1119;color:#e8eef7;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;justify-content:center;gap:34px">
-<div style="display:flex;justify-content:space-between;align-items:flex-end">
-<div style="display:flex;flex-direction:column;gap:8px">
-<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:24px;letter-spacing:4px;color:#36e3ff;text-transform:uppercase">Live demonstration</p>
-<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:66px;font-weight:700;line-height:1.04">A face, materialized from DNA</h2>
+<section id="demo">
+<p class="eyebrow">The demonstrator</p>
+<div class="row" style="gap:56px">
+<div class="col" style="width:680px">
+<h2>A predicted face beside the true one, with its error</h2>
+<p>Pick a held-out person, choose a model, and see the predicted 3D face coloured by how far it is from the truth.</p>
+<p>Across 469 held-out people, average surface error: demographics 3.00 mm, ridge 2.64 mm, neural net 2.81 mm.</p>
 </div>
-<p style="font-size:24px;font-weight:600;color:#0a1119;background:#ffcf6b;padding:10px 18px;border-radius:8px">▶ Switch to the live demo</p>
+<img src="/_blob/1b8637426c2da0f53dc2226604a000b0" alt="The FaceCon demonstrator: a predicted head coloured by its error beside the simulated true head, with per-model errors and predicted eye, hair and skin colour" style="width:928px;height:720px;object-fit:contain;border-radius:14px">
 </div>
-<div style="display:flex;gap:26px;align-items:stretch">
-<div style="flex:2.15;display:flex;flex-direction:column;gap:14px">
-<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:30px;color:#7cf6c0;margin:0">Interactive prototype · the planned interface</h3>
-<div style="display:flex;gap:16px">
-<div style="flex:1;display:flex;flex-direction:column;gap:8px"><img src="/_blob/9a2bb3554479ad388c2d4ddf1a4ecd99" alt="Subject selection screen" style="width:100%;height:auto;border:1px solid #1d3246;border-radius:10px;object-fit:contain"><p style="font-size:21px;color:#9fb3c9;text-align:center">1 · Select subject</p></div>
-<div style="flex:1;display:flex;flex-direction:column;gap:8px"><img src="/_blob/222cfaedf99602de32b07460f93b37a0" alt="Prediction screen" style="width:100%;height:auto;border:1px solid #1d3246;border-radius:10px;object-fit:contain"><p style="font-size:21px;color:#9fb3c9;text-align:center">2 · Prediction</p></div>
-<div style="flex:1;display:flex;flex-direction:column;gap:8px"><img src="/_blob/36c1c4319d464daf804659b321cb41bf" alt="Evaluation and results screen" style="width:100%;height:auto;border:1px solid #1d3246;border-radius:10px;object-fit:contain"><p style="font-size:21px;color:#9fb3c9;text-align:center">3 · Evaluation &amp; results</p></div>
-</div>
-<p style="font-size:23px;color:#bcd0e6;line-height:1.35">Pick a held-out subject, see the predicted 3D face beside the ground truth, the HIrisPlex-S colour panel, and live metrics.</p>
-</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:14px">
-<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:30px;color:#36e3ff;margin:0">Hologram view</h3>
-<div style="flex:1;background:#060d16;border:1px solid #1d3246;border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
-<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 42%, rgba(54,227,255,0.16), transparent 62%)"></div>
-<img src="/_blob/1879d0545872dc76dd42afb79584cbbd" alt="Hologram: predicted face with skin, eye and hair colour resolved onto it" style="max-width:100%;max-height:360px;height:auto;object-fit:contain;position:relative">
-</div>
-<p style="font-size:23px;color:#bcd0e6;line-height:1.35">A glowing wireframe builds the shape, then skin, eye and hair colour resolve onto it.</p>
-</div>
-</div>
-<p style="position:absolute;right:128px;bottom:64px;font-size:22px;color:#5f7489">12</p>
-<aside>Now the live demo. I will switch to the prototype: I pick a test subject, and you see the predicted 3D face beside the held-out ground truth, with the colour panel showing the eye, hair and skin colour that the integrated HIrisPlex-S predictor returns from the same genotype, and the live shape metrics. Then the hologram view — the glowing wireframe builds the facial shape, and the HIrisPlex-S skin, eye and hair colour resolve onto it. [Switch to the demo window now.]</aside>
+<div class="foot"><span>FaceCon · F26-082 · simulated faces</span><span>13</span></div>
+<aside>Now the demonstrator. Switch to the live app. You pick a held-out person and a model, and you see the predicted face next to the true simulated face, coloured by its error. The side panel shows how close each model gets for this person, and the predicted eye, hair and skin colour. Across all 469 held-out people, ridge gets closest, 2.64 millimetres against 3.00 for demographics alone. The badge in the corner says it plainly: simulated faces.</aside>
 </section>

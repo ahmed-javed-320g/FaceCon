@@ -1,0 +1,13 @@
+<section id="pairs" class="alt">
+<p class="eyebrow">Follow-up 1 · pre-registered</p>
+<h2>Can a screen find interacting pairs by itself?</h2>
+<table>
+<tr><th>Cohort</th><th class="num">Gain from pairs</th><th class="num">Causal SNPs found in step 1</th><th class="num">Planted pairs it could reach</th></tr>
+<tr><td>Epistasis, simulated DNA</td><td class="num" style="color:#7cf6c0">+0.080</td><td class="num">96–99%</td><td class="num">67–72 of 75</td></tr>
+<tr><td>Mixed, simulated DNA</td><td class="num" style="color:#7cf6c0">+0.049</td><td class="num">98–100%</td><td class="num">71–75 of 75</td></tr>
+<tr><td>Mixed, real DNA</td><td class="num" style="color:#ffcf6b">−0.001, no gain</td><td class="num">37–42%</td><td class="num">24–36 of 150</td></tr>
+</table>
+<p>It never invented pairs where none were planted. On real DNA, step 1 misses most causal SNPs among 100,000 correlated ones, so most pairs can never be found.</p>
+<div class="foot"><span>FaceCon · F26-082 · simulated faces</span><span>9</span></div>
+<aside>The obvious next question: can a method find the interacting pairs itself, without being told? We wrote the method and the pass/fail rules down before running it. Step one keeps the 300 most promising SNPs; step two tries all 44,850 pairs among them. On simulated DNA it works very well: it closes 84 percent of the gap to the oracle. On real DNA it gains nothing. The reason is step one: among 100,000 correlated SNPs it only finds about 40 percent of the causal ones, so most pairs are unreachable. It also never invented pairs where none were planted. An honest negative result.</aside>
+</section>

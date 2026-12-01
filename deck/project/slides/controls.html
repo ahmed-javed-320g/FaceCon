@@ -1,0 +1,11 @@
+<section id="controls" class="alt">
+<p class="eyebrow">The instrument works</p>
+<h2>It finds a planted signal, and stays silent when there is none</h2>
+<div class="cards">
+<div class="card"><p class="big">+0.173</p><h3>Planted signal recovered</h3><p>Gain in R² from adding SNPs, when 20% of face variation was planted as genetic.</p></div>
+<div class="card"><p class="big mint">−0.001</p><h3>Shuffled DNA, zero signal</h3><p>Both negative controls return about zero, so the pipeline does not invent signal.</p></div>
+<div class="card"><p class="big">14 of 14</p><h3>Published loci recovered</h3><p>Every injected association found in the published direction, with no false detections, on simulated and real genotypes.</p></div>
+</div>
+<div class="foot"><span>FaceCon · F26-082 · simulated faces</span><span>5</span></div>
+<aside>Before trusting any result, we checked that the instrument works. When we plant a genetic effect, it finds it at the right size: 0.173 in R squared. When we shuffle the DNA, or plant no genetic effect at all, it reports about zero. And when we inject the 14 published face-gene associations, it recovers all 14 in the published direction, with no false detections, on simulated and on real genotypes. A note on honesty: our first version reported that SNPs added nothing. A positive control showed that was our own bug, and we fixed it before reporting anything.</aside>
+</section>

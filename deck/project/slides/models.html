@@ -1,0 +1,13 @@
+<section id="models">
+<p class="eyebrow">Comparing models</p>
+<h2>A tuned linear model beats every neural model at this size</h2>
+<table>
+<tr><th>Test R² of face shape</th><th class="num">Simulated DNA</th><th class="num">Real DNA (1000 Genomes)</th></tr>
+<tr><td>Demographic baseline (age, sex, ancestry)</td><td class="num">0.317</td><td class="num">0.338</td></tr>
+<tr><td>Best neural model</td><td class="num">0.396</td><td class="num">0.366</td></tr>
+<tr><td>Tuned ridge regression on SNPs</td><td class="num" style="color:#7cf6c0">0.488, best</td><td class="num" style="color:#7cf6c0">0.443, best</td></tr>
+</table>
+<p>With about 2,200 training people, the simplest model wins, including on signal it was not designed for: when dominance and interactions are planted, the gap widens to 0.065.</p>
+<div class="foot"><span>FaceCon · F26-082 · simulated faces</span><span>6</span></div>
+<aside>We compared a demographic baseline, four neural models and a tuned ridge regression. The best neural model does beat the baseline, but the ridge regression beats every neural model, on simulated DNA and on real DNA. You might say that is because the planted signal was linear. So we planted non-linear signal, dominance and gene-gene interactions, and the gap got wider, not smaller: 0.065 in R squared. At about 2,200 training people, scale, not architecture, is the bottleneck.</aside>
+</section>

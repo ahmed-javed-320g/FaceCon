@@ -18,7 +18,7 @@ result exists, and seed plumbing lands before any neural run.
 | 7 | Appearance: published coefficients if openly available; Harvard PGP eye-colour check scripts; retire the legacy colour placeholder | here, then GPU machine | scripts done; PGP source not serving, see A8 |
 | 8 | RQ4: published Shaffer loci vs matched-random panels on 1000 Genomes | script here, run on GPU machine | underpowered by construction, see A7 |
 | G | GPU round: kg MIX arm, neural runs with data-seed CIs, RQ4, PGP download and check | GPU machine | | steps 1-4 done; 5 void, 6 blocked |
-| 10 | Report, deck, demonstrator; push code, report and LaTeX source | here | report done; deck open |
+| 10 | Report, deck, demonstrator; push code, report and LaTeX source | here | report updated with A12–A21; deck rebuilt 2026-12-02 |
 | 11 | A9: pair-finding screen, `gpu/pair_screen.py`, ADD/DOM/EPI/MIX x 5 cohorts | here | simulated: EPI +0.080 (A12); 1000 Genomes: no gain (A16) |
 | 12 | A10: power test of A5, simulated mirror S150/S300 here; K150 and K300-S85 on 1000 Genomes | here, then GPU machine | done: K150 passes, power explanation supported (A15) |
 | 13 | A11: ancestry transfer, `gpu/ancestry_transfer.py`; simulated machinery check here; 1000 Genomes visible and hidden-causal on GPU | here, then GPU machine | done (A17), superseded by A19: ratios not a valid transfer measure |
