@@ -744,3 +744,35 @@ A11's portability ratios (A17 and here) are not reported as transfer results, fo
 group. A valid comparison holds the target and the people fixed and compares absolute
 accuracy: R² of the same row on the same people, IN against OUT. That needs a new
 pre-registered analysis and a rerun; it is not done here.
+
+### A20 — ancestry transfer measured by absolute accuracy, frozen 2026-12-02 before any run
+
+Why: A19 showed that a gain over a run-specific cov+PC baseline is not a valid measure of
+transfer, because the baseline itself is weaker for a group left out of training. This
+analysis holds the people and the target fixed and compares absolute accuracy.
+
+Method: the A18 runs exactly (same groups, seeds, splits, matched training size, MAF
+filter 0.01, both modes), with one addition: for each group, seed and condition, the
+driver stores the absolute within-group test R² of cov+PC, `+SNP-screen` and ORACLE on
+that group's people. Nothing else changes, so the stored gains must reproduce A19 to
+printed precision, which is a regression check on the rerun. Outputs:
+`gpu/ancestry_transfer_kg_abs.json`, `gpu/ancestry_transfer_kg_hidden_abs.json`, and
+`gpu/ancestry_transfer_sim_abs.json` (here).
+
+Primary measure: absolute portability = R²_OUT / R²_IN of `+SNP-screen`, per group, mean
+over 3 seeds; reported with R²_OUT − R²_IN.
+
+Expected, written now:
+1. Regression: gains reproduce A19 to printed precision.
+2. Baseline confound (the A19 explanation): for AFR and EAS, cov+PC absolute R² is
+   lower OUT than IN. The explanation is **confirmed** if this holds for both and
+   **contradicted** if cov+PC is not lower OUT for AFR.
+3. For every group, `+SNP-screen` absolute R² OUT is not above IN by more than 0.01: a
+   model that saw less of the group should not predict it better.
+4. AFR has the lowest absolute portability of the five in both modes, because about a
+   third of the causal SNPs cannot be learned without African training genomes.
+5. T1 and T2 pass for every group, as in A19.
+
+If 3 fails for a group, absolute accuracy itself rises when the group is left out, and
+the conclusion is that this design cannot measure transfer on this panel; that would be
+reported as such.
