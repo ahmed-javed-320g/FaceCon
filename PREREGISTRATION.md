@@ -776,3 +776,43 @@ Expected, written now:
 If 3 fails for a group, absolute accuracy itself rises when the group is left out, and
 the conclusion is that this design cannot measure transfer on this panel; that would be
 reported as such.
+
+### A21 — results of A20: every expectation met; without its ancestry in training, a group is predicted worse than its own average
+
+`gpu/ancestry_transfer_kg_abs.json`, `gpu/ancestry_transfer_kg_hidden_abs.json` (run
+2026-12-02; logs in `gpu/logs_round2/`). Absolute within-group test R² on each group's
+own people, mean over 3 seeds, causal SNPs visible (hidden in brackets where it differs):
+
+| Group | cov+PC IN | cov+PC OUT | `+SNP-screen` IN | `+SNP-screen` OUT | ORACLE IN | ORACLE OUT |
+|---|---|---|---|---|---|---|
+| AFR | 0.208 | **−1.150** | 0.320 (0.227) | −1.011 (−1.060) | 0.341 | −0.962 |
+| AMR | 0.146 | −0.090 | 0.269 (0.177) | +0.039 (−0.057) | 0.286 | +0.052 |
+| EAS | 0.226 | −0.190 | 0.344 (0.260) | −0.015 (−0.144) | 0.353 | −0.018 |
+| EUR | 0.216 | −0.108 | 0.337 (0.248) | +0.018 (−0.076) | 0.347 | +0.023 |
+| SAS | 0.219 | −0.092 | 0.348 (0.254) | +0.060 (−0.047) | 0.357 | +0.065 |
+
+Against the expectations written in A20:
+1. **Met.** The stored gains reproduce A19 exactly (largest difference 0.0).
+2. **Met.** cov+PC is lower OUT than IN for AFR (−1.150 against 0.208) and EAS
+   (−0.190 against 0.226), so the A19 explanation is confirmed: the baseline itself
+   collapses for a group left out of training. It does so for every group, most for AFR.
+3. **Met.** `+SNP-screen` absolute R² OUT is far below IN for every group, in both modes.
+4. **Met.** AFR has the lowest absolute portability in both modes.
+5. **Met.** T1 and T2 pass for every group.
+
+What it means. An R² below zero means the predictions are worse than simply guessing the
+group's own average face. Without its ancestry in training, every group's face shape is
+predicted worse than that, and AFR far worse: the models get the group's average face
+wrong, and the ancestry components fitted on other groups cannot correct it. The SNPs
+still add to the OUT baseline (+0.13 to +0.17 with causal SNPs visible, +0.03 to +0.09
+hidden), which is why gains looked healthy in A17 and A19, but nowhere near enough to
+recover the accuracy reached when the group is in training. Ratios of these R² values are
+not reported, because a ratio involving negative R² has no meaning.
+
+The measure is the one A20 fixed: within-group R² counts an error in a group's average as
+an error, as it would be for a person being predicted. This shows the pipeline's
+behaviour on simulated faces with real genotypes, where the faces' ancestry-related shape
+comes from the simulation; it is not a claim about how real face-prediction models
+transfer. The practical lesson for FaceCon is a design rule rather than a finding about
+faces: a model evaluated only on ancestries it was trained on says nothing about others,
+and any real-data claim must state which ancestries were in training.
