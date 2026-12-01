@@ -8,7 +8,7 @@
 # it stopped. A non-zero exit from any of the three drivers means a pre-registered check FAILED: that is
 # a result, not a crash, and the script carries on. At the end everything to bring back is
 # zipped into round2_results.zip.
-param([string[]]$Steps = @("k150", "pair", "transfer", "transfer_hidden", "split85", "transfer_maf", "transfer_hidden_maf"))
+param([string[]]$Steps = @("k150", "pair", "transfer", "transfer_hidden", "split85", "transfer_maf", "transfer_hidden_maf", "transfer_abs", "transfer_hidden_abs"))
 
 $ErrorActionPreference = "Continue"
 # with -File, "a,b" arrives as one string: split it into step names
@@ -30,6 +30,8 @@ $plan = [ordered]@{
   "split85"         = @{ out = "gpu\controls_kg_na_mix_split85.json";  args = @("-m", "gpu.controls", "--config", "config/kg_na_mix_split85.yaml", "--out", "gpu/controls_kg_na_mix_split85.json") }
   "transfer_maf"        = @{ out = "gpu\ancestry_transfer_kg_maf01.json";        args = @("-m", "gpu.ancestry_transfer", "--config", "config/kg.yaml", "--min-train-maf", "0.01", "--out", "gpu/ancestry_transfer_kg_maf01.json") }
   "transfer_hidden_maf" = @{ out = "gpu\ancestry_transfer_kg_hidden_maf01.json"; args = @("-m", "gpu.ancestry_transfer", "--config", "config/kg.yaml", "--hide-causal", "--min-train-maf", "0.01", "--out", "gpu/ancestry_transfer_kg_hidden_maf01.json") }
+  "transfer_abs"        = @{ out = "gpu\ancestry_transfer_kg_abs.json";        args = @("-m", "gpu.ancestry_transfer", "--config", "config/kg.yaml", "--min-train-maf", "0.01", "--out", "gpu/ancestry_transfer_kg_abs.json") }
+  "transfer_hidden_abs" = @{ out = "gpu\ancestry_transfer_kg_hidden_abs.json"; args = @("-m", "gpu.ancestry_transfer", "--config", "config/kg.yaml", "--hide-causal", "--min-train-maf", "0.01", "--out", "gpu/ancestry_transfer_kg_hidden_abs.json") }
 }
 
 Write-Host "Preflight: the new tests"

@@ -1,0 +1,388 @@
+{
+  "config": "config/real_match.yaml",
+  "seeds": [
+    20261016,
+    20261017,
+    20261018
+  ],
+  "hide_causal": false,
+  "min_train_maf": 0.01,
+  "dropped_snps_causal": {
+    "20261016:IN:0": [
+      13,
+      2
+    ],
+    "20261016:IN:1": [
+      10,
+      0
+    ],
+    "20261016:IN:2": [
+      15,
+      1
+    ],
+    "20261016:IN:3": [
+      8,
+      0
+    ],
+    "20261016:IN:4": [
+      13,
+      0
+    ],
+    "20261016:OUT:group0": [
+      22,
+      0
+    ],
+    "20261016:OUT:group1": [
+      26,
+      3
+    ],
+    "20261016:OUT:group2": [
+      20,
+      1
+    ],
+    "20261017:IN:0": [
+      7,
+      1
+    ],
+    "20261017:IN:1": [
+      9,
+      1
+    ],
+    "20261017:IN:2": [
+      9,
+      1
+    ],
+    "20261017:IN:3": [
+      10,
+      1
+    ],
+    "20261017:IN:4": [
+      8,
+      1
+    ],
+    "20261017:OUT:group0": [
+      25,
+      2
+    ],
+    "20261017:OUT:group1": [
+      18,
+      1
+    ],
+    "20261017:OUT:group2": [
+      20,
+      2
+    ],
+    "20261018:IN:0": [
+      8,
+      0
+    ],
+    "20261018:IN:1": [
+      7,
+      0
+    ],
+    "20261018:IN:2": [
+      7,
+      0
+    ],
+    "20261018:IN:3": [
+      11,
+      0
+    ],
+    "20261018:IN:4": [
+      8,
+      0
+    ],
+    "20261018:OUT:group0": [
+      17,
+      0
+    ],
+    "20261018:OUT:group1": [
+      19,
+      1
+    ],
+    "20261018:OUT:group2": [
+      21,
+      0
+    ]
+  },
+  "preregistration": "PREREGISTRATION.md A11",
+  "summary": {
+    "group0": {
+      "name": "group0",
+      "n": 1075,
+      "estimable": true,
+      "in_+SNP-screen": 0.18657321138962404,
+      "out_+SNP-screen": 0.20878704730759146,
+      "in_ORACLE": 0.18823544263971326,
+      "out_ORACLE": 0.20950104063505068,
+      "out_permuted_screen": -0.0011738474689209158,
+      "abs_in_cov+PC": 0.22291980208785325,
+      "abs_out_cov+PC": -0.07890094891130212,
+      "abs_in_+SNP-screen": 0.4094930134774773,
+      "abs_out_+SNP-screen": 0.1298860983962893,
+      "abs_in_ORACLE": 0.4111552447275664,
+      "abs_out_ORACLE": 0.13060009172374856,
+      "abs_portability_screen": 0.31718758103655226,
+      "abs_portability_oracle": 0.3176417992923448,
+      "portability_screen": 1.1190623013481709,
+      "portability_oracle": 1.112973400211565
+    },
+    "group1": {
+      "name": "group1",
+      "n": 1019,
+      "estimable": true,
+      "in_+SNP-screen": 0.1869296619458292,
+      "out_+SNP-screen": 0.1817981330107862,
+      "in_ORACLE": 0.18909765437494716,
+      "out_ORACLE": 0.1914105120635463,
+      "out_permuted_screen": -0.0009303950208150447,
+      "abs_in_cov+PC": 0.22024274453809703,
+      "abs_out_cov+PC": -0.14955159859395592,
+      "abs_in_+SNP-screen": 0.4071724064839262,
+      "abs_out_+SNP-screen": 0.03224653441683031,
+      "abs_in_ORACLE": 0.4093403989130442,
+      "abs_out_ORACLE": 0.04185891346959044,
+      "abs_portability_screen": 0.07919626650364209,
+      "abs_portability_oracle": 0.10225942413878991,
+      "portability_screen": 0.9725483431488253,
+      "portability_oracle": 1.0122310226229099
+    },
+    "group2": {
+      "name": "group2",
+      "n": 1024,
+      "estimable": true,
+      "in_+SNP-screen": 0.18631738500436298,
+      "out_+SNP-screen": 0.17742407590176637,
+      "in_ORACLE": 0.18799532789156234,
+      "out_ORACLE": 0.19234160905615907,
+      "out_permuted_screen": -0.0005152223078117533,
+      "abs_in_cov+PC": 0.221496696280193,
+      "abs_out_cov+PC": -0.14161090136712443,
+      "abs_in_+SNP-screen": 0.40781408128455604,
+      "abs_out_+SNP-screen": 0.03581317453464193,
+      "abs_in_ORACLE": 0.4094920241717553,
+      "abs_out_ORACLE": 0.05073070768903463,
+      "abs_portability_screen": 0.08781740547515071,
+      "abs_portability_oracle": 0.12388692500578813,
+      "portability_screen": 0.9522679587715963,
+      "portability_oracle": 1.0231190913803119
+    }
+  },
+  "per_seed": {
+    "20261016:group0": {
+      "n": 1075,
+      "n_train": 1737,
+      "abs_in_cov+PC": 0.2187961958272162,
+      "abs_out_cov+PC": 0.005782136905004456,
+      "abs_in_+SNP-screen": 0.40811816524889544,
+      "abs_out_+SNP-screen": 0.2166738418915529,
+      "abs_in_ORACLE": 0.40933290930777644,
+      "abs_out_ORACLE": 0.21104624233176503,
+      "in_+SNP-screen": 0.18932196942167923,
+      "out_+SNP-screen": 0.21089170498654844,
+      "in_+SNP-screen_ci": [
+        0.18333929109068905,
+        0.19474689574099718
+      ],
+      "in_ORACLE": 0.19053671348056023,
+      "out_ORACLE": 0.20526410542676057,
+      "in_ORACLE_ci": [
+        0.1846082960366256,
+        0.19614982313392834
+      ],
+      "out_permuted_screen": -0.0007791931273312507
+    },
+    "20261016:group1": {
+      "n": 1019,
+      "n_train": 1737,
+      "abs_in_cov+PC": 0.21530786252562642,
+      "abs_out_cov+PC": -0.2567093406302065,
+      "abs_in_+SNP-screen": 0.3990374533502582,
+      "abs_out_+SNP-screen": -0.07758375696999531,
+      "abs_in_ORACLE": 0.4012138231527143,
+      "abs_out_ORACLE": -0.06407575637895936,
+      "in_+SNP-screen": 0.18372959082463178,
+      "out_+SNP-screen": 0.1791255836602112,
+      "in_+SNP-screen_ci": [
+        0.1775858135974359,
+        0.1896257437853061
+      ],
+      "in_ORACLE": 0.1859059606270879,
+      "out_ORACLE": 0.19263358425124716,
+      "in_ORACLE_ci": [
+        0.18013505544994143,
+        0.19165047495075757
+      ],
+      "out_permuted_screen": -0.0021055849835319163
+    },
+    "20261016:group2": {
+      "n": 1024,
+      "n_train": 1737,
+      "abs_in_cov+PC": 0.2206350539735883,
+      "abs_out_cov+PC": -0.19337545114847224,
+      "abs_in_+SNP-screen": 0.4017002010458285,
+      "abs_out_+SNP-screen": -0.02822308417536328,
+      "abs_in_ORACLE": 0.4031364614570427,
+      "abs_out_ORACLE": 0.010626432172768548,
+      "in_+SNP-screen": 0.1810651470722402,
+      "out_+SNP-screen": 0.16515236697310895,
+      "in_+SNP-screen_ci": [
+        0.17527374718804417,
+        0.18697116033542177
+      ],
+      "in_ORACLE": 0.1825014074834544,
+      "out_ORACLE": 0.20400188332124078,
+      "in_ORACLE_ci": [
+        0.1766136295849322,
+        0.18823637850113364
+      ],
+      "out_permuted_screen": -0.0009335549084627803
+    },
+    "20261017:group0": {
+      "n": 1025,
+      "n_train": 1746,
+      "abs_in_cov+PC": 0.22032624113168647,
+      "abs_out_cov+PC": -0.13620443852739134,
+      "abs_in_+SNP-screen": 0.4061452604708214,
+      "abs_out_+SNP-screen": 0.0828156019962356,
+      "abs_in_ORACLE": 0.4080909390171299,
+      "abs_out_ORACLE": 0.08678499845941572,
+      "in_+SNP-screen": 0.18581901933913492,
+      "out_+SNP-screen": 0.21902004052362695,
+      "in_+SNP-screen_ci": [
+        0.18055140919547225,
+        0.19156672966818114
+      ],
+      "in_ORACLE": 0.18776469788544342,
+      "out_ORACLE": 0.22298943698680707,
+      "in_ORACLE_ci": [
+        0.18227760131130927,
+        0.1933633445050608
+      ],
+      "out_permuted_screen": -0.0016594011262529296
+    },
+    "20261017:group1": {
+      "n": 1064,
+      "n_train": 1746,
+      "abs_in_cov+PC": 0.21980525596229422,
+      "abs_out_cov+PC": -0.05799387382005692,
+      "abs_in_+SNP-screen": 0.4088154077494813,
+      "abs_out_+SNP-screen": 0.12016615596333219,
+      "abs_in_ORACLE": 0.4100697504594572,
+      "abs_out_ORACLE": 0.1268733571281304,
+      "in_+SNP-screen": 0.18901015178718705,
+      "out_+SNP-screen": 0.1781600297833891,
+      "in_+SNP-screen_ci": [
+        0.18302097162398556,
+        0.19469654545932866
+      ],
+      "in_ORACLE": 0.19026449449716298,
+      "out_ORACLE": 0.1848672309481873,
+      "in_ORACLE_ci": [
+        0.18427844152715764,
+        0.1958243544842915
+      ],
+      "out_permuted_screen": -0.0006279144525702662
+    },
+    "20261017:group2": {
+      "n": 1029,
+      "n_train": 1746,
+      "abs_in_cov+PC": 0.2139178250014168,
+      "abs_out_cov+PC": -0.16108448366381606,
+      "abs_in_+SNP-screen": 0.40404781104332854,
+      "abs_out_+SNP-screen": 0.03789041187902733,
+      "abs_in_ORACLE": 0.40540146865005516,
+      "abs_out_ORACLE": 0.03543175716237237,
+      "in_+SNP-screen": 0.19012998604191175,
+      "out_+SNP-screen": 0.1989748955428434,
+      "in_+SNP-screen_ci": [
+        0.18531790969032386,
+        0.19579840862444095
+      ],
+      "in_ORACLE": 0.19148364364863837,
+      "out_ORACLE": 0.19651624082618843,
+      "in_ORACLE_ci": [
+        0.18670104652590547,
+        0.19729322161384563
+      ],
+      "out_permuted_screen": -7.85698306293714e-06
+    },
+    "20261018:group0": {
+      "n": 1071,
+      "n_train": 1740,
+      "abs_in_cov+PC": 0.22963696930465705,
+      "abs_out_cov+PC": -0.10628054511151945,
+      "abs_in_+SNP-screen": 0.4142156147127151,
+      "abs_out_+SNP-screen": 0.09016885130107948,
+      "abs_in_ORACLE": 0.4160418858577931,
+      "abs_out_ORACLE": 0.093969034380065,
+      "in_+SNP-screen": 0.18457864540805807,
+      "out_+SNP-screen": 0.19644939641259893,
+      "in_+SNP-screen_ci": [
+        0.17890622766183395,
+        0.189620879031084
+      ],
+      "in_ORACLE": 0.18640491655313607,
+      "out_ORACLE": 0.20024957949158445,
+      "in_ORACLE_ci": [
+        0.1807086067131366,
+        0.1913652498862614
+      ],
+      "out_permuted_screen": -0.0010829481531785673
+    },
+    "20261018:group1": {
+      "n": 988,
+      "n_train": 1740,
+      "abs_in_cov+PC": 0.22561511512637047,
+      "abs_out_cov+PC": -0.13395158133160426,
+      "abs_in_+SNP-screen": 0.41366435835203924,
+      "abs_out_+SNP-screen": 0.05415720425715405,
+      "abs_in_ORACLE": 0.41673762312696105,
+      "abs_out_ORACLE": 0.06277913965960029,
+      "in_+SNP-screen": 0.18804924322566877,
+      "out_+SNP-screen": 0.18810878558875832,
+      "in_+SNP-screen_ci": [
+        0.1822999846363531,
+        0.19394822169866105
+      ],
+      "in_ORACLE": 0.19112250800059058,
+      "out_ORACLE": 0.19673072099120453,
+      "in_ORACLE_ci": [
+        0.1853677764227366,
+        0.19709068998316018
+      ],
+      "out_permuted_screen": -5.768562634295149e-05
+    },
+    "20261018:group2": {
+      "n": 1059,
+      "n_train": 1740,
+      "abs_in_cov+PC": 0.22993720986557398,
+      "abs_out_cov+PC": -0.07037276928908501,
+      "abs_in_+SNP-screen": 0.417694231764511,
+      "abs_out_+SNP-screen": 0.09777219590026175,
+      "abs_in_ORACLE": 0.4199381424081682,
+      "abs_out_ORACLE": 0.10613393373196299,
+      "in_+SNP-screen": 0.187757021898937,
+      "out_+SNP-screen": 0.16814496518934674,
+      "in_+SNP-screen_ci": [
+        0.18205560297034867,
+        0.19390153932892218
+      ],
+      "in_ORACLE": 0.1900009325425942,
+      "out_ORACLE": 0.17650670302104798,
+      "in_ORACLE_ci": [
+        0.18412030816995134,
+        0.1959622196647535
+      ],
+      "out_permuted_screen": -0.0006042550319095424
+    }
+  },
+  "checks": {
+    "T1 group0: OUT permuted |mean screen gain| <= 0.005": true,
+    "T2 group0: IN ORACLE CI above 0 in every seed": true,
+    "T1 group1: OUT permuted |mean screen gain| <= 0.005": true,
+    "T2 group1: IN ORACLE CI above 0 in every seed": true,
+    "T1 group2: OUT permuted |mean screen gain| <= 0.005": true,
+    "T2 group2: IN ORACLE CI above 0 in every seed": true
+  }
+}

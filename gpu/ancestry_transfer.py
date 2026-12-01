@@ -134,6 +134,9 @@ def main():
             i_ = {r: pin[r][m] for r in ROWS}
             o_ = pout[int(g)]
             rec = {"n": int(len(m)), "n_train": int(n_tr)}
+            for r in ROWS:                                    # A20: absolute within-group R2
+                rec[f"abs_in_{r}"] = r2(bt, i_[r])
+                rec[f"abs_out_{r}"] = r2(bt, o_[r])
             for r in ("+SNP-screen", "ORACLE"):
                 rec[f"in_{r}"] = r2(bt, i_[r]) - r2(bt, i_["cov+PC"])
                 rec[f"out_{r}"] = r2(bt, o_[r]) - r2(bt, o_["cov+PC"])
@@ -150,6 +153,11 @@ def main():
         row = {"name": names[g], "n": recs[0]["n"], "estimable": estimable,
                **{k: mean(k) for k in ("in_+SNP-screen", "out_+SNP-screen", "in_ORACLE",
                                        "out_ORACLE", "out_permuted_screen")}}
+        for r in ROWS:                                        # A20
+            row[f"abs_in_{r}"] = mean(f"abs_in_{r}")
+            row[f"abs_out_{r}"] = mean(f"abs_out_{r}")
+        row["abs_portability_screen"] = row["abs_out_+SNP-screen"] / row["abs_in_+SNP-screen"]
+        row["abs_portability_oracle"] = row["abs_out_ORACLE"] / row["abs_in_ORACLE"]
         row["portability_screen"] = (row["out_+SNP-screen"] / row["in_+SNP-screen"]) if estimable else None
         row["portability_oracle"] = row["out_ORACLE"] / row["in_ORACLE"] if row["in_ORACLE"] > 0 else None
         summary[names[g]] = row
@@ -163,6 +171,12 @@ def main():
         po = f"{r['portability_oracle']:.2f}" if r["portability_oracle"] is not None else "n.e."
         print(f"  {nm:7s} {r['n']:5d} {r['in_+SNP-screen']:+10.4f} {r['out_+SNP-screen']:+8.4f} {ps:>6s} "
               f"{r['in_ORACLE']:+10.4f} {r['out_ORACLE']:+8.4f} {po:>6s} {r['out_permuted_screen']:+9.4f}")
+    print("  absolute within-group R2 (A20):")
+    print(f"  {'group':7s} {'cov+PC IN':>10s} {'OUT':>7s} {'screen IN':>10s} {'OUT':>7s} {'abs port':>9s} {'oracle IN':>10s} {'OUT':>7s} {'abs port':>9s}")
+    for nm, r in summary.items():
+        print(f"  {nm:7s} {r['abs_in_cov+PC']:10.4f} {r['abs_out_cov+PC']:7.4f} {r['abs_in_+SNP-screen']:10.4f} "
+              f"{r['abs_out_+SNP-screen']:7.4f} {r['abs_portability_screen']:9.2f} {r['abs_in_ORACLE']:10.4f} "
+              f"{r['abs_out_ORACLE']:7.4f} {r['abs_portability_oracle']:9.2f}")
     for k, v in checks.items():
         print(f"  {'PASS' if v else 'FAIL':5s} {k}")
     out = {"config": a.config, "seeds": seeds, "hide_causal": a.hide_causal,
