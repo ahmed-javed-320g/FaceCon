@@ -777,7 +777,7 @@ If 3 fails for a group, absolute accuracy itself rises when the group is left ou
 the conclusion is that this design cannot measure transfer on this panel; that would be
 reported as such.
 
-### A21 — results of A20: every expectation met; without its ancestry in training, a group is predicted worse than its own average
+### A21 — results of A20: every expectation met; without its ancestry in training, a group's accuracy falls to about zero
 
 `gpu/ancestry_transfer_kg_abs.json`, `gpu/ancestry_transfer_kg_hidden_abs.json` (run
 2026-12-02; logs in `gpu/logs_round2/`). Absolute within-group test R² on each group's
@@ -801,8 +801,8 @@ Against the expectations written in A20:
 5. **Met.** T1 and T2 pass for every group.
 
 What it means. An R² below zero means the predictions are worse than simply guessing the
-group's own average face. Without its ancestry in training, every group's face shape is
-predicted worse than that, and AFR far worse: the models get the group's average face
+group's own average face. Without its ancestry in training, every group's accuracy falls to
+about zero (−0.015 to +0.060 for AMR, EAS, EUR and SAS), and AFR's far below it: the models get the group's average face
 wrong, and the ancestry components fitted on other groups cannot correct it. The SNPs
 still add to the OUT baseline (+0.13 to +0.17 with causal SNPs visible, +0.03 to +0.09
 hidden), which is why gains looked healthy in A17 and A19, but nowhere near enough to
@@ -816,3 +816,10 @@ comes from the simulation; it is not a claim about how real face-prediction mode
 transfer. The practical lesson for FaceCon is a design rule rather than a finding about
 faces: a model evaluated only on ancestries it was trained on says nothing about others,
 and any real-data claim must state which ancestries were in training.
+
+Correction (2026-12-02, after A21 was committed): A21 first said that without its ancestry
+in training every group is predicted worse than its own average. That is true of the
+cov+PC baseline (all OUT values negative) but not of `+SNP-screen`, which stays slightly
+above zero for AMR (+0.039), EUR (+0.018) and SAS (+0.060). The heading and the sentence
+above were corrected; no number changed. The same wording was corrected in the report's
+conclusion, the deck and the demonstrator.

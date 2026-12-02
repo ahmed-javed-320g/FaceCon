@@ -295,9 +295,16 @@ footer{color:var(--muted);font-size:13px;padding:24px 28px;border-top:1px solid 
     <div id="findings"></div>
     <div class="caveat">
       <h2>Read these results with two limits in mind</h2>
-      <p>The faces are simulated, and the link from genotype to face is one we planted. It is additive, so a linear model is the correct model for it and is expected to win. These results show that our neural networks learn an additive signal less efficiently than ridge regression at this sample size. They cannot show how the networks would do if real facial genetics has non-additive structure.</p>
+      <p>The faces are simulated, and the link from genotype to face is one we planted. In the main results it is additive, which favours a linear model. We also planted dominance and gene–gene interactions (below), and ridge regression still beat every network, by a wider margin. That is a result about this sample size, not about real facial genetics.</p>
       <p>The planted genetic share of 20 per cent is a design choice, not an estimate. The real share could be much smaller.</p>
     </div>
+    <div class="intro" style="margin-top:40px">
+      <div>
+        <h1>Follow-up experiments</h1>
+        <p>Four questions the results above left open. Each was written into the pre-registration, with how it would be judged, before any of its numbers existed. Shown the same on both views.</p>
+      </div>
+    </div>
+    <div id="followups"></div>
   </div>
 </section>
 
@@ -715,7 +722,43 @@ $("#flow").innerHTML = FLOW.map((f, i) => `<li><span class="no">${i + 1}</span><
   <div class="status">${f[3].map(s => `<span class="st ${s[0]}">${s[1]}</span>`).join("")}</div></li>`).join("");
 
 /* ---------- start ---------- */
-renderList(); renderResults("kg"); showPerson(0);
+/* ---------- follow-up experiments (PREREGISTRATION.md A9 to A21) ---------- */
+function renderFollowups() {
+  const F = D.results.followups;
+  if (!F) return;
+  let html = "";
+  const na = F.nonadd, arms = Object.keys(na);
+  html += finding("When genes don't simply add up, an additive model misses most of it",
+    `<p>We planted the same genetic share four ways: additive, dominance (one copy differs from two), interactions between pairs of SNPs, and a mix.</p>
+     <p>Told the true SNPs and their true coding, the oracle recovers about the same amount every time. Limited to the usual additive coding, the same oracle gets <b>${num(na.Mixed.oracle_additive)}</b> of the mixed signal's ${num(na.Mixed.oracle_true)}. The shortfall is signal in a form the model cannot express, not missing signal.</p>`,
+    hbars(arms.flatMap(a => [{label: `${a}, true coding`, value: na[a].oracle_true, color: MC.oracle},
+      {label: `${a}, additive coding`, value: na[a].oracle_additive, color: MC.grey}]),
+      {ticks: [0, 0.05, 0.1, 0.15], min: 0, max: 0.2, lw: 210, aria: "Oracle gain by genetic architecture"}),
+    "Gain in test R² of the oracle over covariates and ancestry components, simulated genotypes, mean of five generated cohorts.", "gpu/controls_na_*.json");
+  const P = F.pairs, pl = Object.keys(P);
+  html += finding("A screen that finds interacting pairs works on simulated DNA, not on real DNA",
+    `<p>Step one keeps the 300 most promising SNPs; step two tries every pair among them. Validation decides how many pairs to use, including none.</p>
+     <p>On simulated DNA it adds <b>${num(P[pl[0]].gain)}</b>, and nine in ten of its top pairs are planted ones. On real DNA it adds ${num(P[pl[2]].gain)}: among 100,000 correlated SNPs, step one keeps only ${Math.round(100 * P[pl[2]].recall[0])}–${Math.round(100 * P[pl[2]].recall[1])} per cent of the causal ones, so most pairs can never be found. It never invented pairs where none were planted.</p>`,
+    `<table class="t"><thead><tr><th>Cohort</th><th style="text-align:right">Gain from pairs</th><th style="text-align:right">95% interval</th><th style="text-align:right">Causal SNPs kept</th></tr></thead><tbody>
+      ${pl.map(k => `<tr><td>${k}</td><td class="n">${fmt(P[k].gain)}</td><td class="n" style="white-space:nowrap">${fmt(P[k].t95[0])} to ${fmt(P[k].t95[1])}</td><td class="n">${Math.round(100 * P[k].recall[0])}–${Math.round(100 * P[k].recall[1])}%</td></tr>`).join("")}
+     </tbody></table><p class="cap">Gain in test R² over the screen without pairs, mean of five generated cohorts.</p>`, "", "gpu/pair_screen_*.json");
+  html += finding("A failed check, explained and then tested",
+    `<p>On real DNA with 300 causal SNPs, the oracle gained ${num(F.power[3].oracle_na)}, below the required ${num(F.power_threshold, 2)}. We kept the threshold and tested the guess that it was a matter of power: the same planted share spread over fewer SNPs.</p>
+     <p>With 150 causal SNPs on real DNA it gains <b>${num(F.power[2].oracle_na)}</b> and passes. Doubling the SNPs costs about the same on simulated and real DNA.</p>`,
+    hbars(F.power.map(r => ({label: r.label + (r.oracle_na >= F.power_threshold ? "" : ", fails"), value: r.oracle_na, color: r.oracle_na >= F.power_threshold ? MC.oracle : MC.grey})),
+      {ref: F.power_threshold, ticks: [0, 0.05, 0.1, 0.15], min: 0, max: 0.17, lw: 240, aria: "Oracle gain against the 0.10 threshold"}),
+    "Gain in test R² of the correctly coded oracle, mixed architecture, each SNP affecting 5 of 50 shape dimensions, mean of five cohorts. Dashed line: the 0.10 threshold, which was not changed.", "gpu/controls_*na_mix*.json");
+  const T = F.transfer, nm = {AFR: "African", AMR: "American", EAS: "East Asian", EUR: "European", SAS: "South Asian"};
+  html += finding("Left out of training, accuracy for every ancestry falls to about zero",
+    `<p>Each 1000 Genomes group was predicted twice, on the same people: by models trained with the rest of that group, and by a model trained only on the other four groups.</p>
+     <p>Without its ancestry in training, every group falls to about zero: barely better than guessing that group's average face, and for African and East Asian genomes worse than that. The African group falls to <b>${num(T.AFR.out)}</b>: about a third of the causal SNPs never vary in non-African genomes, so they cannot be learned without African training data.</p>
+     <p>Getting here took three runs. The first found a scaling bug, the second showed that measuring a gain over a refitted baseline was misleading; both are disclosed in the pre-registration.</p>`,
+    `<table class="t"><thead><tr><th>Group</th><th style="text-align:right">Trained with it</th><th style="text-align:right">Trained without it</th></tr></thead><tbody>
+      ${Object.keys(T).map(g => `<tr><td>${nm[g] || g}</td><td class="n">${num(T[g].in)}</td><td class="n">${num(T[g].out)}</td></tr>`).join("")}
+     </tbody></table><p class="cap">Test R² of face shape within each group, ridge on demographics + screened SNPs, causal SNPs visible, mean of three seeds. Real genotypes, simulated faces.</p>`, "", "gpu/ancestry_transfer_kg_abs.json");
+  $("#followups").innerHTML = html;
+}
+renderList(); renderResults("kg"); renderFollowups(); showPerson(0);
 function route() { const h = location.hash.slice(1); showTab(["results", "pipeline"].includes(h) ? h : "explore"); }
 addEventListener("hashchange", route); if (location.hash) route();
 </script>

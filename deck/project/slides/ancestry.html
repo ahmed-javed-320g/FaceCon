@@ -1,6 +1,6 @@
 <section id="ancestry" class="alt">
 <p class="eyebrow">Follow-up 3 · pre-registered</p>
-<h2>Left out of training, every ancestry is predicted worse than its own average</h2>
+<h2>Left out of training, accuracy for every ancestry falls to about zero</h2>
 <table>
 <tr><th>Test R², same people</th><th class="num">Trained with the group</th><th class="num">Trained without it</th></tr>
 <tr><td>African</td><td class="num">0.320</td><td class="num" style="color:#ffcf6b">−1.011</td></tr>
@@ -9,7 +9,7 @@
 <tr><td>South Asian</td><td class="num">0.348</td><td class="num">+0.060</td></tr>
 <tr><td>American</td><td class="num">0.269</td><td class="num">+0.039</td></tr>
 </table>
-<p>Below zero means worse than guessing the group’s average face. About a third of the causal SNPs never vary in non-African genomes, so they cannot be learned without African training data.</p>
+<p>Below zero means worse than guessing the group’s average face, as for African and East Asian genomes. About a third of the causal SNPs never vary in non-African genomes, so they cannot be learned without African training data.</p>
 <div class="foot"><span>FaceCon · F26-082 · simulated faces, real DNA</span><span>11</span></div>
-<aside>Most face-genetics data is European, so we asked: how does a model do on an ancestry it never saw in training? Same people, scored by a model trained with their group and one trained without it. Without it, every group drops to about zero R squared or below, which means worse than just guessing that group’s average face, and African genomes far worse. One concrete reason: about a third of the causal SNPs never vary at all outside African genomes, so they can’t be learned without African training data. Getting here took three runs: the first found a scaling bug, the second showed our measure was misleading, and both are disclosed. The rule we take to the real data: any result must say which ancestries were in training. 3DFN is European, so our results will be stated as results for European-ancestry faces.</aside>
+<aside>Most face-genetics data is European, so we asked: how does a model do on an ancestry it never saw in training? Same people, scored by a model trained with their group and one trained without it. Without it, every group drops to about zero R squared: barely better than guessing that group’s average face, and for African and East Asian genomes worse than that, African far worse. One concrete reason: about a third of the causal SNPs never vary at all outside African genomes, so they can’t be learned without African training data. Getting here took three runs: the first found a scaling bug, the second showed our measure was misleading, and both are disclosed. The rule we take to the real data: any result must say which ancestries were in training. 3DFN is European, so our results will be stated as results for European-ancestry faces.</aside>
 </section>

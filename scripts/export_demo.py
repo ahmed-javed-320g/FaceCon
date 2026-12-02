@@ -81,6 +81,37 @@ def head_mesh(fm):
     return v, f, nn, part
 
 
+def followup_results():
+    """Follow-up experiments (PREREGISTRATION.md A9 to A21), read from their recorded files."""
+    g = lambda f: json.load(open(os.path.join(ROOT, "gpu", f)))
+    mean = lambda xs: round(float(np.mean([x[0] if isinstance(x, list) else x for x in xs])), 3)
+    nonadd = {}
+    for arm, f in (("Additive", "controls_na_addcal.json"), ("Dominance", "controls_na_dom.json"),
+                   ("Epistasis", "controls_na_epi.json"), ("Mixed", "controls_na_mix.json")):
+        c = g(f)
+        nonadd[arm] = {"oracle_additive": mean(c["delta_oracle"]), "oracle_true": mean(c["delta_oracle_na"])}
+    pairs = {}
+    for lab, f in (("Epistasis, simulated DNA", "pair_screen_epi.json"), ("Mixed, simulated DNA", "pair_screen_mix.json"),
+                   ("Mixed, real DNA", "pair_screen_kg_mix.json")):
+        j = g(f)
+        pairs[lab] = {"gain": round(j["pair_minus_na_mean"], 3), "t95": [round(x, 3) for x in j["pair_minus_na_t95"]],
+                      "recall": [round(min(i["stage1_causal_recall"] for i in j["pair_info"]), 2),
+                                 round(max(i["stage1_causal_recall"] for i in j["pair_info"]), 2)],
+                      "precision": round(float(np.mean([i["precision_top75"] for i in j["pair_info"]])), 2)}
+    power = []
+    for lab, f in (("Simulated DNA, 150 causal SNPs", "controls_na_mix_d5.json"),
+                   ("Simulated DNA, 300 causal SNPs", "controls_na_mix_c300_d5.json"),
+                   ("Real DNA, 150 causal SNPs", "controls_kg_na_mix_c150.json"),
+                   ("Real DNA, 300 causal SNPs", "controls_kg_na_mix.json")):
+        power.append({"label": lab, "oracle_na": mean(g(f)["delta_oracle_na"])})
+    tr = g("ancestry_transfer_kg_abs.json")["summary"]
+    transfer = {k: {"in": round(v["abs_in_+SNP-screen"], 3), "out": round(v["abs_out_+SNP-screen"], 3),
+                    "base_out": round(v["abs_out_cov+PC"], 3)} for k, v in tr.items()}
+    return {"nonadd": nonadd, "pairs": pairs, "power": power, "power_threshold": 0.10, "transfer": transfer,
+            "source": "gpu/controls_na_*.json, gpu/pair_screen_*.json, gpu/controls_*na_mix*.json, "
+                      "gpu/ancestry_transfer_kg_abs.json; PREREGISTRATION.md A9 to A21"}
+
+
 def recorded_results():
     C = json.load(open(os.path.join(ROOT, "gpu/controls.json")))
     R = json.load(open(os.path.join(ROOT, "gpu/report_back.json")))
@@ -122,6 +153,7 @@ def recorded_results():
         },
         "kg": {**K, "label": "Real 1000 Genomes genotypes, simulated faces",
                "source": "gpu/results_kg.json"},
+        "followups": followup_results(),
     }
 
 
@@ -131,7 +163,19 @@ def main():
     ap.add_argument("--out", default=os.path.join(ROOT, "app/data/demo.js"),
                     help="a .js file (works from file:// on demo day) or a .json file")
     ap.add_argument("--epochs", type=int, default=150)
+    ap.add_argument("--results-only", action="store_true",
+                    help="replace only the recorded results in an existing demo.js; faces untouched")
     a = ap.parse_args()
+    if a.results_only:
+        raw = open(a.out).read()
+        pre = "window.FACECON_DEMO="
+        bundle = json.loads(raw[len(pre):].rstrip().rstrip(";")) if raw.startswith(pre) else json.loads(raw)
+        bundle["results"] = recorded_results()
+        text = json.dumps(bundle, separators=(",", ":"))
+        with open(a.out, "w") as fh:
+            fh.write((pre + text + ";\n") if a.out.endswith(".js") else text)
+        print(f"updated results in {a.out}")
+        return
 
     cfg = yaml.safe_load(open(os.path.join(ROOT, "config/real_match.yaml")))
     print("loading cohort (screened SNP features, train-only) ...", flush=True)
