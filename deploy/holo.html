@@ -29,17 +29,20 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden;font-family:"I
 .chip{display:flex;align-items:center;gap:7px;font-size:14px;color:#bfe9f4;border:1px solid rgba(54,227,255,.3);border-radius:20px;padding:4px 12px;background:rgba(10,30,45,.55)}
 .chip .sw{width:12px;height:12px;border-radius:3px;border:1px solid #0008}
 .chip small{color:#6fb9d0}
+#back{position:fixed;top:20px;left:22px;z-index:5;font:600 14px "Instrument Sans Local","Instrument Sans",system-ui,sans-serif;color:#bfe9f4;text-decoration:none;border:1px solid rgba(54,227,255,.35);border-radius:20px;padding:6px 14px;background:rgba(10,30,45,.7)}
+#back:hover,#back:focus-visible{color:#02060c;background:#36e3ff;outline:none}
 #hint{position:fixed;bottom:8px;right:14px;z-index:4;font-size:12px;color:#3d6878}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Predicted face, revealed as a hologram"></canvas>
 <div class="fx scan"></div><div class="fx vig"></div><div class="sweep"></div>
+<a id="back" href="index.html">&larr; Back to the app</a>
 <div id="badge">Simulated faces</div>
 <div class="ui" id="title"><h1>Face<b>Con</b>: a face, predicted from DNA</h1>
   <p>3D shape from our model, eye, hair and skin colour from HIrisPlex-S</p></div>
 <div class="ui" id="foot"><div id="sid"></div><div id="model"></div><div id="phase"></div><div id="chips"></div></div>
-<div id="hint">Space pauses, click or the right arrow shows the next person</div>
+<div id="hint">Space pauses, click or the right arrow shows the next person, Esc goes back</div>
 
 <script src="vendor/three.min.js"></script>
 <script>if (!window.THREE) document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"><\/script>');</script>
@@ -152,9 +155,10 @@ function frame(now) {
   R.render(scene, cam);
   if (!paused && e >= dur) { if (phase < PH.length - 1) { phase++; t0 = now; } else start(si + 1); }
 }
-addEventListener("keydown", e => { if (e.code === "Space") { paused = !paused; e.preventDefault(); } if (e.key === "ArrowRight") start(si + 1); if (e.key === "ArrowLeft") start(si - 1); });
+addEventListener("keydown", e => { if (e.key === "Escape") { location.href = "index.html"; return; } if (e.code === "Space") { paused = !paused; e.preventDefault(); } if (e.key === "ArrowRight") start(si + 1); if (e.key === "ArrowLeft") start(si - 1); });
 addEventListener("click", () => start(si + 1));
 start(0); requestAnimationFrame(frame);
 </script>
+<script>document.getElementById("back").addEventListener("click", e => e.stopPropagation());</script>
 </body>
 </html>
