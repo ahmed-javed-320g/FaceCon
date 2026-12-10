@@ -8,20 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" media="print" onload="this.media='all'">
 <style>
 @font-face{font-family:"Instrument Sans Local";font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(instrument-sans.woff2) format("woff2-variations"),url(instrument-sans.woff2) format("woff2")}
-:root,[data-theme=dark]{
-  color-scheme:dark;
-  --paper:#070b12; --panel:#0e1623; --ink:#e8eef7; --muted:#8aa0bd; --faint:#5f7491; --line:#1d2a3d; --soft:#131e2f; --sel:rgba(54,227,255,.12);
-  --accent:#36e3ff; --on:#36e3ff; --on-ink:#04121a;
-  --stage-a:#13243b; --stage-b:#070b12; --stage-gap:#070b12; --stage-ink:#e8eef7; --stage-muted:#8aa0bd;
-  --badge-bg:#ffcf6b; --badge-ink:#1a1300; --note-bg:rgba(255,207,107,.07); --note-line:rgba(255,207,107,.38); --note-ink:#ffdf9c;
-  --pass:#7cf6c0; --code-bg:#04080d; --code-ink:#cfe3f2; --shadow:0 14px 36px rgba(0,0,0,.55);
-  --st-ok:#7fdcff; --st-ok-bg:rgba(54,227,255,.08); --st-ok-line:rgba(54,227,255,.35);
-  --st-real:#7cf6c0; --st-real-bg:rgba(124,246,192,.08); --st-real-line:rgba(124,246,192,.35);
-  --st-wait:#ffcf6b; --st-wait-bg:rgba(255,207,107,.08); --st-wait-line:rgba(255,207,107,.38);
-  --m-ridge:#3987e5; --m-mlp:#d95926; --m-contrastive:#199e70; --m-diffusion:#c98500; --m-transformer:#d55181;
-  --m-demo:#8a96a8; --m-mean:#4f5d73; --m-grey:#3b4a60; --m-oracle:#e8eef7; --grid:#1a273a; --axis:#5f7491;
-}
-[data-theme=light]{
+:root,[data-theme=light]{
   color-scheme:light;
   --paper:#EEF1F3; --panel:#FFFFFF; --ink:#14212B; --muted:#5B6B77; --faint:#8A97A1; --line:#D3DAE0; --soft:#EDF0F2; --sel:#E3ECF7;
   --accent:#0a7fa8; --on:#14212B; --on-ink:#FFFFFF;
@@ -33,6 +20,21 @@
   --st-wait:#6B4A00; --st-wait-bg:#FFF6E6; --st-wait-line:#EBCB8B;
   --m-ridge:#2a78d6; --m-mlp:#eb6834; --m-contrastive:#1baf7a; --m-diffusion:#eda100; --m-transformer:#e87ba4;
   --m-demo:#6b6a63; --m-mean:#a9a79f; --m-grey:#B5BEC5; --m-oracle:#14212B; --grid:#E4E8EB; --axis:#8A97A1;
+  --tile:#E3E8EC; --tile-ink:#14212B; --tile-muted:#5B6B77; --bar:#B9C3CB;
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --paper:#070b12; --panel:#0e1623; --ink:#e8eef7; --muted:#8aa0bd; --faint:#5f7491; --line:#1d2a3d; --soft:#131e2f; --sel:rgba(54,227,255,.12);
+  --accent:#36e3ff; --on:#36e3ff; --on-ink:#04121a;
+  --stage-a:#13243b; --stage-b:#070b12; --stage-gap:#070b12; --stage-ink:#e8eef7; --stage-muted:#8aa0bd;
+  --badge-bg:#ffcf6b; --badge-ink:#1a1300; --note-bg:rgba(255,207,107,.07); --note-line:rgba(255,207,107,.38); --note-ink:#ffdf9c;
+  --pass:#7cf6c0; --code-bg:#04080d; --code-ink:#cfe3f2; --shadow:0 14px 36px rgba(0,0,0,.55);
+  --st-ok:#7fdcff; --st-ok-bg:rgba(54,227,255,.08); --st-ok-line:rgba(54,227,255,.35);
+  --st-real:#7cf6c0; --st-real-bg:rgba(124,246,192,.08); --st-real-line:rgba(124,246,192,.35);
+  --st-wait:#ffcf6b; --st-wait-bg:rgba(255,207,107,.08); --st-wait-line:rgba(255,207,107,.38);
+  --m-ridge:#3987e5; --m-mlp:#d95926; --m-contrastive:#199e70; --m-diffusion:#c98500; --m-transformer:#d55181;
+  --m-demo:#8a96a8; --m-mean:#4f5d73; --m-grey:#3b4a60; --m-oracle:#e8eef7; --grid:#1a273a; --axis:#5f7491;
+  --tile:#101a28; --tile-ink:#e8eef7; --tile-muted:#8aa0bd; --bar:#33455c;
 }
 :root{
   --r-s:6px; --r-m:10px;
@@ -45,89 +47,115 @@ button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---- top bar ---- */
-header.bar{display:flex;align-items:center;gap:28px;padding:0 24px;height:60px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
-.brand b{font-size:21px;font-weight:650;font-stretch:80%;letter-spacing:-.01em}.brand b i{font-style:normal;color:var(--accent)}
-.themebtn{display:flex;align-items:center;gap:7px;background:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}.themebtn:hover{color:var(--ink);border-color:var(--muted)}.themebtn svg{width:15px;height:15px}
+/* ---- top bar (8px grid; type 13 / 15 / 20) ---- */
+header.bar{display:flex;align-items:center;gap:24px;padding:0 24px;height:56px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.brand b{font-size:20px;font-weight:650;font-stretch:80%;letter-spacing:-.01em}.brand b i{font-style:normal;color:var(--accent)}
 .brand span{color:var(--muted);font-size:13px}
-nav.tabs{display:flex;gap:4px;height:100%}
-nav.tabs button{background:none;border:0;padding:0 14px;height:100%;cursor:pointer;color:var(--muted);font-weight:550;border-bottom:2px solid transparent}
+.themebtn{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:var(--r-s);padding:4px 8px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}.themebtn:hover{color:var(--ink);border-color:var(--muted)}.themebtn svg{width:16px;height:16px}
+nav.tabs{display:flex;gap:0;height:100%}
+nav.tabs button{background:none;border:0;padding:0 16px;height:100%;cursor:pointer;color:var(--muted);font-weight:550;font-size:15px;border-bottom:2px solid transparent}
 nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
 nav.tabs button:hover{color:var(--ink)}
-.truth{margin-left:auto;position:relative;display:flex;gap:10px;align-items:center}
-#truthBtn{white-space:nowrap;display:flex;align-items:center;gap:8px;background:var(--badge-bg);border:1px solid var(--note-line);color:var(--badge-ink);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.truth{margin-left:auto;position:relative;display:flex;gap:8px;align-items:center}
+#truthBtn{white-space:nowrap;display:flex;align-items:center;gap:8px;background:var(--badge-bg);border:1px solid var(--note-line);color:var(--badge-ink);border-radius:var(--r-s);padding:4px 8px;font-size:13px;font-weight:600;cursor:pointer}
 #truthBtn i{width:8px;height:8px;border-radius:50%;background:currentColor;display:block}
-.pop{position:absolute;right:0;top:calc(100% + 8px);width:340px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);padding:16px 18px;box-shadow:var(--shadow);font-size:14px;display:none}
+.pop{position:absolute;right:0;top:calc(100% + 8px);width:344px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-s);padding:16px;font-size:13px;display:none;z-index:30}
 .pop.open{display:block}
 .pop p{margin:0 0 8px}.pop p:last-child{margin:0}
 
-main{min-height:calc(100vh - 60px)}
+main{min-height:calc(100vh - 56px)}
 section.view{display:none}
 section.view.on{display:block}
+body:has(#v-explore.on) footer{display:none}
 
-/* ---- explore ---- */
-.explore{display:grid;grid-template-columns:262px minmax(0,1fr) 320px;height:calc(100vh - 60px)}
+/* ---- explore: three quiet columns, hairlines instead of cards ---- */
+.explore{display:grid;grid-template-columns:240px minmax(0,1fr) 336px;height:calc(100vh - 56px);font-size:13px}
+.explore h2{font-size:15px;font-weight:650;margin:0}
 .people{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-.people .head{padding:16px 16px 10px}
-.people h2,.side h2{font-size:15px;font-weight:650;margin:0 0 10px}
-.filters{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:2px 10px;font-size:13px;cursor:pointer;color:var(--muted)}
-.chip[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--on-ink)}
-.plist{list-style:none;margin:0;padding:4px 8px 12px;overflow:auto;flex:1}
-.plist li button{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;background:none;border:0;border-radius:var(--r-s);padding:8px 10px;cursor:pointer}
+.people .head{padding:16px 16px 8px;display:grid;gap:8px}
+.selrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.selrow label{display:grid;gap:0;color:var(--muted)}
+.selrow select{font-size:13px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--panel);color:var(--ink)}
+.colhead{display:flex;justify-content:space-between;color:var(--muted);border-bottom:1px solid var(--line);padding:0 0 8px}
+.plist{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+.plist li{border-bottom:1px solid var(--line)}
+.plist li button{width:100%;display:grid;grid-template-columns:1fr auto;gap:0 8px;text-align:left;background:none;border:0;padding:8px 16px;cursor:pointer;font-size:13px}
 .plist li button:hover{background:var(--soft)}
-.plist li button[aria-current=true]{background:var(--sel)}
-.plist .pid{font-weight:600;font-size:14px}
-.plist .pmeta{grid-column:1/-1;color:var(--muted);font-size:12.5px}
-.plist .pbest{font-size:12px;color:var(--muted);align-self:center}
+.plist li button[aria-current=true]{background:var(--sel);box-shadow:inset 2px 0 0 var(--accent)}
+.plist .pid{font-weight:600}
+.plist .pmeta{color:var(--muted)}
+.plist .pbest{grid-row:1/3;grid-column:2;align-self:center;color:var(--ink);font-weight:600}
 
-.stagewrap{display:flex;flex-direction:column;min-width:0;min-height:0;padding:16px 20px;gap:12px}
-.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stagewrap{display:flex;flex-direction:column;min-width:0;min-height:0;padding:16px 24px;gap:16px}
+.toolbar{display:flex;align-items:center;gap:16px}
+/* shared with the Results tab: original rules, unchanged */
 .seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);padding:3px}
 .seg button{border:0;background:none;padding:6px 12px;border-radius:7px;cursor:pointer;color:var(--muted);font-weight:550;font-size:14px;display:flex;align-items:center;gap:7px;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--on);color:var(--on-ink)}
 .seg button .sw{width:9px;height:9px;border-radius:2px;display:inline-block}
-.toolbar .hint{margin-left:auto;color:var(--faint);font-size:13px}
-.stage{flex:1;min-height:340px;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--stage-gap);border-radius:var(--r-m);overflow:hidden;position:relative}
-.cell{position:relative;background:radial-gradient(120% 90% at 50% 35%,var(--stage-a) 0%,var(--stage-b) 72%);min-height:0}
-.cell canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
-.cell canvas:active{cursor:grabbing}
-.cell .tag{position:absolute;left:16px;top:14px;color:var(--stage-ink);font-size:14px;font-weight:600;pointer-events:none}
-.cell .tag small{display:block;color:var(--stage-muted);font-weight:400;font-size:12.5px}
-.cell .mm{position:absolute;right:16px;top:14px;color:var(--stage-ink);font-size:22px;font-weight:600;font-stretch:80%;text-align:right;pointer-events:none}
-.cell .mm small{display:block;color:var(--stage-muted);font-size:12px;font-weight:400;font-stretch:100%}
-.legend{position:absolute;left:16px;bottom:14px;color:var(--stage-muted);font-size:12px;display:none;align-items:center;gap:8px;pointer-events:none}
-.legend.on{display:flex}
-.legend .ramp{width:140px;height:8px;border-radius:2px;background:linear-gradient(90deg,#CDD2D6,#F2C9A3,#E07A3F,#9C3412)}
-.under{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.under .note{color:var(--muted);font-size:13px}
-.toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:550}
-.toggle input{width:16px;height:16px;accent-color:var(--accent)}
-.btn{border:1px solid var(--line);background:var(--panel);border-radius:var(--r-s);padding:5px 12px;cursor:pointer;font-size:14px}
+/* Explore's model picker: quieter, one accent */
+.explore .seg{border-radius:var(--r-s);overflow:hidden;padding:0}
+.explore .seg button{border-left:1px solid var(--line);border-radius:0;padding:0 16px;height:32px;font-size:13px}
+.explore .seg button:first-child{border-left:0}
+.explore .seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.toolbar .hint{margin-left:auto;color:var(--muted);display:flex;align-items:center;gap:8px;position:relative}
+.qbtn{width:24px;height:24px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--panel);cursor:pointer;font-weight:600;font-size:13px;color:var(--ink);padding:0}
+#keysPop{width:288px;line-height:2}
+.stage{flex:1;min-height:0;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.stage canvas:active{cursor:grabbing}
+.cell{position:relative;min-height:0;pointer-events:none;border-radius:var(--r-s)}
+.cell .tag{position:absolute;left:16px;top:16px;color:var(--tile-ink);font-size:15px;font-weight:600;pointer-events:auto}
+.cell .mm{position:absolute;left:16px;top:40px;color:var(--tile-ink);font-size:20px;font-weight:600;font-stretch:85%}
+.cell .mm small{font-size:13px;font-weight:400;color:var(--tile-muted);font-stretch:100%;margin-left:8px}
+.cell.holo .tag{color:#bfeaf5}
+.stage .msg{position:absolute;inset:auto 16px 16px;margin:0;color:var(--ink);font-size:13px;max-width:56ch;z-index:2}
+.under{display:flex;gap:16px;align-items:center;min-height:32px;border-top:1px solid var(--line);padding-top:16px;flex-wrap:nowrap;white-space:nowrap}
+.toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:550}
+.toggle input{width:16px;height:16px;accent-color:var(--accent);margin:0}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:var(--r-s);padding:0 8px;height:32px;cursor:pointer;font-size:13px;color:var(--ink)}
 .btn:hover{border-color:var(--muted)}
+.btn[aria-pressed=true]{border-color:var(--ink)}
+.legend{display:none;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.legend.on{display:flex}
+.legend .ramp{width:96px;height:8px;border-radius:2px;background:linear-gradient(90deg,#CDD2D6,#F2C9A3,#E07A3F,#9C3412)}
+.under .holo-link{margin-left:auto;color:var(--accent);text-decoration:none;font-weight:600}
+.under .holo-link:hover{text-decoration:underline}
 
-.side{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:18px 20px 24px}
-.side .block{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}
-.side .block:last-child{border:0;margin:0}
-.who{font-size:22px;font-weight:650;font-stretch:85%;margin:0}
-.facts{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:10px 0 0;font-size:14px}
-.facts dt{color:var(--muted)}.facts dd{margin:0}
-.bars{display:grid;gap:9px}
-.bar{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center;font-size:13.5px;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.side{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:16px}
+.side .block{padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.side .block:last-child{border:0;margin:0;padding-bottom:0}
+.side .block h2{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.demo-block{box-shadow:inset 2px 0 0 var(--accent);padding-left:16px!important;margin-left:-16px!important}
+.demo-block h2{margin-bottom:8px}
+.facts dt{font-size:13px}
+.who{font-size:20px;font-weight:650;font-stretch:85%;margin:0 0 8px}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:0 16px;white-space:nowrap;margin:0;font-size:15px;line-height:24px}
+.facts dt{color:var(--muted)}.facts dd{margin:0;color:var(--ink)}
+.info{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--muted);color:var(--muted);font-size:13px;font-weight:600;line-height:1;cursor:help;position:relative;font-style:normal}
+.info:hover .tip,.info:focus .tip{display:block}
+.tip{display:none;position:absolute;right:-8px;top:24px;width:256px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-s);padding:8px;color:var(--ink);font-size:13px;font-weight:400;line-height:1.5;z-index:40;text-align:left}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center;font-size:13px;cursor:pointer;background:none;border:0;padding:0;text-align:left;color:var(--ink)}
 .bar .track{grid-column:1/-1;height:8px;background:var(--soft);border-radius:2px;overflow:hidden}
-.bar .fill{height:100%;border-radius:2px}
+.bar .fill{display:block;height:100%;border-radius:2px;background:var(--bar)}
 .bar[aria-pressed=true] .lab{font-weight:650}
+.bar[aria-pressed=true] .fill{background:var(--accent)}
 .bar .val{font-weight:600}
-.lead{font-size:14px;margin:12px 0 0;color:var(--ink)}
-.app-trait{margin:0 0 12px}
-.app-trait h3{font-size:13.5px;font-weight:600;margin:0 0 6px;display:flex;justify-content:space-between}
+.lead{font-size:13px;margin:8px 0 0;color:var(--ink)}
+.lead b{font-weight:650}
+.cohort{font-size:13px;margin:8px 0 0;color:var(--muted)}
+.app-trait{margin:0 0 8px}
+.app-trait h3{font-size:13px;font-weight:600;margin:0 0 0;display:flex;justify-content:space-between;line-height:24px}
 .app-trait h3 span{color:var(--muted);font-weight:400}
-.stack{display:flex;height:22px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.stack{display:flex;height:16px;border-radius:2px;overflow:hidden;border:1px solid var(--line)}
 .stack div{height:100%}
-.keys{font-size:13px;color:var(--muted);line-height:1.8}
-kbd{font:600 12px var(--font);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--paper);color:var(--ink)}
-.small{font-size:12.5px;color:var(--muted)}
+kbd{font:600 13px var(--font);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--paper);color:var(--ink)}
+.small{font-size:13px;color:var(--muted)}
+
+@media (max-width:1400px){.hint-txt{display:none}.under{gap:8px}.legend .ramp{width:64px}}
+@media (max-height:780px){.side .block{padding-bottom:8px;margin-bottom:8px}.facts{line-height:20px}.app-trait{margin:0}.app-trait h3{line-height:20px}.stack{height:8px}.bars{gap:4px}.lead,.cohort{margin-top:4px}.people .head{padding-top:8px}.stagewrap{padding:8px 16px;gap:8px}.under{padding-top:8px}}
 
 /* ---- results ---- */
 .page{max-width:1080px;margin:0 auto;padding:36px 28px 72px}
@@ -173,11 +201,11 @@ details summary{cursor:pointer;font-weight:600;margin:24px 0 10px}
 footer{color:var(--muted);font-size:13px;padding:24px 28px;border-top:1px solid var(--line);max-width:1080px;margin:0 auto}
 
 /* ---- responsive ---- */
-@media (max-width:1180px){.explore{grid-template-columns:230px minmax(0,1fr)}.side{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.explore{height:auto}.stage{min-height:420px}}
+@media (max-width:1180px){.explore{grid-template-columns:240px minmax(0,1fr)}.side{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.explore{height:auto}.stage{min-height:420px}}
 @media (max-width:760px){
   header.bar{gap:4px 12px;padding:6px 14px 0;height:auto;flex-wrap:wrap}.brand span{display:none}nav.tabs{height:44px}nav.tabs button{padding:0 10px}.truth{margin-left:0;order:3;width:100%;padding-bottom:8px}main{min-height:0}.explore{height:auto}
   .explore{grid-template-columns:minmax(0,1fr)}.stagewrap{padding:12px}#modelSeg{max-width:100%;overflow-x:auto}.people{border-right:0;border-bottom:1px solid var(--line)}.plist{display:flex;overflow-x:auto;padding:4px 8px 10px}.plist li button{width:150px}
-  .stage{grid-template-columns:1fr;grid-template-rows:320px 320px}.toolbar .hint{display:none}
+  .stage{grid-template-columns:1fr;grid-template-rows:320px 320px 320px}.toolbar .hint{display:none}.under{flex-wrap:wrap;white-space:normal}
   .finding{grid-template-columns:1fr;gap:16px}.intro h1{font-size:31px}.flow>li{grid-template-columns:40px 1fr}.flow .status{grid-column:2}.datasrc{grid-template-columns:1fr}.branch{margin-left:0}
   .truth .pop{left:0;right:0;width:auto}
 }
@@ -210,18 +238,12 @@ footer{color:var(--muted);font-size:13px;padding:24px 28px;border-top:1px solid 
     <aside class="people" aria-label="People">
       <div class="head">
         <h2 id="peopleH">Held-out people</h2>
-        <div class="filters" role="group" aria-label="Filter by sex">
-          <button class="chip" data-f="sex" data-v="all" aria-pressed="true">Everyone</button>
-          <button class="chip" data-f="sex" data-v="female" aria-pressed="false">Women</button>
-          <button class="chip" data-f="sex" data-v="male" aria-pressed="false">Men</button>
+        <div class="selrow">
+          <label>Gender<select id="fSex" aria-label="Filter by gender"><option value="all">Everyone</option><option value="female">Women</option><option value="male">Men</option></select></label>
+          <label>Ancestry<select id="fGroup" aria-label="Filter by ancestry group"><option value="all">All groups</option><option value="A">Group A</option><option value="B">Group B</option><option value="C">Group C</option></select></label>
         </div>
-        <div class="filters" role="group" aria-label="Filter by ancestry group" style="margin-top:6px">
-          <button class="chip" data-f="group" data-v="all" aria-pressed="true">All groups</button>
-          <button class="chip" data-f="group" data-v="A" aria-pressed="false">A</button>
-          <button class="chip" data-f="group" data-v="B" aria-pressed="false">B</button>
-          <button class="chip" data-f="group" data-v="C" aria-pressed="false">C</button>
-        </div>
-        <p class="small" style="margin:10px 0 0">The figure on the right of each person is how many millimetres closer ridge gets than demographics alone.</p>
+        <!-- the figure on each row: how many millimetres closer ridge gets than demographics alone (app/data/demo.js, mesh_mm) -->
+        <div class="colhead" title="How many millimetres closer ridge gets than demographics alone"><span>Person</span><span>Gain vs demographics, mm</span></div>
       </div>
       <ul class="plist" id="plist" aria-labelledby="peopleH"></ul>
     </aside>
@@ -229,51 +251,49 @@ footer{color:var(--muted);font-size:13px;padding:24px 28px;border-top:1px solid 
     <div class="stagewrap">
       <div class="toolbar">
         <div class="seg" id="modelSeg" role="group" aria-label="Prediction model"></div>
-        <span class="hint">Drag to turn the heads. <kbd>?</kbd> for keys</span>
+        <span class="hint"><span class="hint-txt">Drag to turn the heads</span>
+          <button class="qbtn" id="keysBtn" type="button" aria-expanded="false" aria-controls="keysPop" aria-label="Keyboard keys">?</button>
+          <span class="pop" id="keysPop" role="dialog" aria-label="Keys">
+            Drag any face to turn all three<br>
+            <kbd>↑</kbd> <kbd>↓</kbd> next or previous person<br>
+            <kbd>←</kbd> <kbd>→</kbd> simpler or richer model<br>
+            <kbd>E</kbd> error colouring on or off<br>
+            <kbd>F</kbd> face forward<br>
+            <kbd>H</kbd> pause or play the hologram
+            <span style="display:block;border-top:1px solid var(--line);margin-top:8px;padding-top:8px;line-height:1.5;color:var(--muted)">FaceCon, final year project F26-082, FAST NUCES Lahore. Ahmed Javed, Afnan Asif and Saad Riaz Taqi, supervised by Ms. Rushda Muneer. Face mesh from the ICT FaceKit. 3D rendering with three.js (MIT License). Type set in Instrument Sans (SIL Open Font License).</span>
+          </span>
+        </span>
       </div>
       <div class="stage" id="stage">
-        <div class="cell">
-          <canvas id="cvPred" aria-label="Predicted face"></canvas>
-          <div class="tag" id="predTag">Predicted<small></small></div>
-          <div class="mm" id="predMM"></div>
-          <div class="legend on" id="legend"><span>0 mm</span><span class="ramp"></span><span>10 mm or more</span></div>
-        </div>
-        <div class="cell">
-          <canvas id="cvTrue" aria-label="True face"></canvas>
-          <div class="tag">True face<small>what the simulator generated</small></div>
-        </div>
+        <canvas id="cv" aria-label="Predicted face, true face and a hologram of the prediction"></canvas>
+        <div class="cell" id="cellPred"><div class="tag" id="predTag">Predicted</div><div class="mm" id="predMM"></div></div>
+        <div class="cell" id="cellTrue"><div class="tag" title="What the simulator generated">True face</div></div>
+        <div class="cell holo" id="cellHolo"><div class="tag" title="The predicted face drawn as a hologram">Hologram</div></div>
       </div>
       <div class="under">
-        <label class="toggle"><input type="checkbox" id="errToggle" checked> Colour the prediction by its error</label>
+        <label class="toggle"><input type="checkbox" id="errToggle" checked> Colour by error</label>
         <button class="btn" id="resetView">Face forward</button>
         <button class="btn" id="spinBtn" aria-pressed="false">Turn slowly</button>
-        <a class="btn" href="holo.html" style="text-decoration:none;color:inherit">Open the hologram reveal</a>
-        <span class="note" id="cohortNote"></span>
+        <span class="legend on" id="legend" aria-label="Error colour scale, 0 to 10 millimetres or more"><span>0 mm</span><span class="ramp"></span><span>10+ mm</span></span>
+        <a class="holo-link" href="holo.html">Full-screen hologram ↗</a>
       </div>
     </div>
 
     <aside class="side" aria-label="Selected person">
-      <div class="block">
-        <p class="who" id="who"></p>
+      <div class="block demo-block">
+        <h2>Demographics</h2>
         <dl class="facts" id="facts"></dl>
       </div>
       <div class="block">
-        <h2>How close each model gets</h2>
+        <h2>Error by model <i class="info" tabindex="0" aria-label="About this measure">i<span class="tip" role="tooltip">Average distance between predicted and true surface, over the whole head. Lower is better.</span></i></h2>
         <div class="bars" id="errBars" role="group" aria-label="Average error of each model for this person"></div>
         <p class="lead" id="errLead"></p>
-        <p class="small">Average distance between predicted and true surface, over the whole head. Lower is better.</p>
+        <p class="cohort" id="cohortNote"></p>
       </div>
       <div class="block">
-        <h2>Predicted colouring</h2>
+        <h2>Predicted colouring <i class="info" tabindex="0" aria-label="About the colouring">i<span class="tip" role="tooltip">From 41 pigmentation markers with the HIrisPlex-S model. In this cohort the marker genotypes are simulated, and our coefficients reproduce the public calculator but have not yet been checked against the published parameters.</span></i></h2>
         <div id="appearance"></div>
-        <p class="small">From 41 pigmentation markers with the HIrisPlex-S model. In this cohort the marker genotypes are simulated, and our coefficients reproduce the public calculator but have not yet been checked against the published parameters.</p>
-      </div>
-      <div class="block keys" id="keys">
-        <h2 style="color:var(--ink)">Keys</h2>
-        <kbd>↑</kbd> <kbd>↓</kbd> next or previous person<br>
-        <kbd>←</kbd> <kbd>→</kbd> simpler or richer model<br>
-        <kbd>E</kbd> error colouring on or off<br>
-        <kbd>F</kbd> face forward
+        <p class="small" style="margin:0">HIrisPlex-S, 41 markers</p>
       </div>
     </aside>
   </div>
@@ -372,7 +392,7 @@ const num = (x, d = 3) => { x = z0(x, d); return (x < 0 ? "\u2212" : "") + Math.
 function showTab(id) {
   $$("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.id === "t-" + id));
   $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-" + id));
-  if (id === "explore") requestAnimationFrame(() => viewers.forEach(v => v.resize()));
+  if (id === "explore") requestAnimationFrame(() => resize3D());
   if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id);
 }
 $$("nav.tabs button").forEach(b => b.onclick = () => showTab(b.id.slice(2)));
@@ -385,14 +405,14 @@ $("nav.tabs").addEventListener("keydown", e => {
 const tb = $("#truthBtn"), tp = $("#truthPop");
 tb.onclick = e => { e.stopPropagation(); const o = !tp.classList.contains("open"); tp.classList.toggle("open", o); tb.setAttribute("aria-expanded", o); };
 document.addEventListener("click", e => { if (!tp.contains(e.target)) { tp.classList.remove("open"); tb.setAttribute("aria-expanded", false); } });
-/* ---------- theme: dark by default, light for bright rooms and projectors ---------- */
+/* ---------- theme: light by default (reads better on projectors), dark on request ---------- */
 const ICON = {sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
   moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'};
-const theme = () => document.documentElement.dataset.theme === "light" ? "light" : "dark";
+const theme = () => document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 function paintThemeBtn() { const light = theme() === "light", b = $("#themeBtn");
   b.innerHTML = (light ? ICON.moon : ICON.sun) + (light ? "Dark mode" : "Light mode"); b.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode"); }
 $("#themeBtn").onclick = () => { const next = theme() === "light" ? "dark" : "light"; document.documentElement.dataset.theme = next;
-  try { localStorage.setItem("facecon-theme", next); } catch (e) {} paintThemeBtn(); };
+  try { localStorage.setItem("facecon-theme", next); } catch (e) {} paintThemeBtn(); if (window.onThemeChange) onThemeChange(); };
 paintThemeBtn();
 
 /* ---------- mesh decoding ---------- */
@@ -424,74 +444,105 @@ function normals(P, out) {
   return out;
 }
 // framing: centre on the face, not the neck
-let cx = 0, cy = 0, cz = 0, ext = 0;
+let cx = 0, cy = 0, cz = 0, ext = 0, yLo = 0, yHi = 1;
 (() => { let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
   for (let i = 0; i < NV; i++) for (let j = 0; j < 3; j++) { lo[j] = Math.min(lo[j], MEAN[i * 3 + j]); hi[j] = Math.max(hi[j], MEAN[i * 3 + j]); }
-  cx = (lo[0] + hi[0]) / 2; cy = lo[1] + (hi[1] - lo[1]) * 0.56; cz = (lo[2] + hi[2]) / 2; ext = Math.max(hi[0] - lo[0], hi[1] - lo[1]) * 0.62; })();
+  cx = (lo[0] + hi[0]) / 2; cy = lo[1] + (hi[1] - lo[1]) * 0.56; cz = (lo[2] + hi[2]) / 2; ext = Math.max(hi[0] - lo[0], hi[1] - lo[1]) * 0.62; yLo = lo[1]; yHi = hi[1]; })();
 
-/* ---------- 3D viewer (three.js r147) ---------- */
+/* ---------- 3D: one renderer, three scissor viewports, one camera (three.js r147) ---------- */
 // If the library did not load, only the 3D view is lost: tabs, numbers and charts still work.
 const HAS3D = !!(window.THREE && THREE.OrbitControls && THREE.RoomEnvironment);
-// One camera and one set of orbit controls drive both heads, so they always turn together.
-const STAGE = $("#stage");
+// One camera and one set of orbit controls drive all three tiles, so they always turn together.
+const STAGE = $("#stage"), CV = $("#cv");
+const CELLS = {pred: $("#cellPred"), true: $("#cellTrue"), holo: $("#cellHolo")};
 const CAM = HAS3D ? new THREE.PerspectiveCamera(30, 1, 10, 5000) : null;
 const TARGET = HAS3D ? new THREE.Vector3(cx, cy, cz) : null;
 const DIST = ext / Math.tan(15 * Math.PI / 180) * 1.1;
-function camHome(yaw = 0.35) { if (!CAM) return; CAM.position.set(cx + Math.sin(yaw) * DIST, cy + DIST * 0.05, cz + Math.cos(yaw) * DIST); CAM.lookAt(TARGET); }
+let FIT = 1;                                              // >1 pulls the camera back when the tiles are narrow
+function camHome(yaw = 0.35) { if (!CAM) return; const d = DIST * FIT; CAM.position.set(cx + Math.sin(yaw) * d, cy + d * 0.05, cz + Math.cos(yaw) * d); CAM.lookAt(TARGET); }
 camHome();
-let CONTROLS = null;
-const viewers = [];
+let CONTROLS = null, R = null, P = null, T = null, HOLO = null, dirty = true;
+const SC = {};
 const toLin = c => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));   // sRGB -> linear for vertex colours
-class Viewer {
-  constructor(canvas) {
-    this.cv = canvas;
-    try { if (!HAS3D) throw new Error("no three.js"); this.r = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true}); }
-    catch (e) {
-      const msg = HAS3D ? "This browser has WebGL turned off, so the 3D view cannot be drawn."
-        : "The 3D view could not load three.js. Keep the vendor folder next to this page, or connect to the internet for the hosted copy. The numbers and the other tabs still work.";
-      canvas.parentElement.insertAdjacentHTML("beforeend", `<p style="position:absolute;inset:auto 16px 16px;margin:0;color:var(--stage-ink);font-size:14px;max-width:46ch">${msg}</p>`); return; }
-    const r = this.r;
-    r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.85;
-    this.scene = new THREE.Scene();
-    const pm = new THREE.PMREMGenerator(r);
-    this.scene.environment = pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture; pm.dispose();
-    const key = new THREE.DirectionalLight(0xfff4e8, 0.85); key.position.set(-0.5, 0.7, 1); this.scene.add(key);
-    const rim = new THREE.DirectionalLight(0x9fd8ff, 0.45); rim.position.set(0.8, 0.3, -0.6); this.scene.add(rim);
-    this.geo = new THREE.BufferGeometry();
-    this.pos = new THREE.BufferAttribute(new Float32Array(NV * 3), 3); this.pos.setUsage(THREE.DynamicDrawUsage);
-    this.col = new THREE.BufferAttribute(new Float32Array(NV * 3), 3); this.col.setUsage(THREE.DynamicDrawUsage);
-    this.geo.setAttribute("position", this.pos); this.geo.setAttribute("color", this.col);
-    this.geo.setIndex(new THREE.BufferAttribute(FACES, 1));
-    this.mesh = new THREE.Mesh(this.geo, new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.6, metalness: 0, envMapIntensity: 0.38}));
-    this.scene.add(this.mesh);
-    viewers.push(this); this.resize();
-  }
-  resize() {
-    if (!this.r) return; const w = this.cv.clientWidth, h = this.cv.clientHeight; if (!w || !h) return;
-    this.r.setSize(w, h, false); CAM.aspect = w / h; CAM.updateProjectionMatrix(); this.draw();
-  }
-  set(p, c) {
-    if (!this.r) return;
-    this.pos.array.set(p); this.pos.needsUpdate = true;
-    const lin = this.col.array; for (let i = 0; i < c.length; i++) lin[i] = toLin(c[i]); this.col.needsUpdate = true;
-    this.geo.computeVertexNormals(); this.geo.computeBoundingSphere(); this.ready = true; this.draw();
-  }
-  draw() { if (this.r && this.ready) this.r.render(this.scene, CAM); }
+try { if (!HAS3D) throw new Error("no three.js"); R = new THREE.WebGLRenderer({canvas: CV, antialias: true, alpha: true, preserveDrawingBuffer: true}); }   // keep the still tiles while only the hologram redraws
+catch (e) {
+  const msg = HAS3D ? "This browser has WebGL turned off, so the 3D view cannot be drawn."
+    : "The 3D view could not load three.js. Keep the vendor folder next to this page, or connect to the internet for the hosted copy. The numbers and the other tabs still work.";
+  STAGE.insertAdjacentHTML("beforeend", `<p class="msg">${msg}</p>`); R = null;
 }
-function drawAll() { viewers.forEach(v => v.draw()); }
-const VP = new Viewer($("#cvPred")), VT = new Viewer($("#cvTrue"));
-if (VP.r) {
+if (R) {
+  R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 0.85;
+  R.autoClear = false; R.setScissorTest(true);
+  const pm = new THREE.PMREMGenerator(R), env = pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture; pm.dispose();
+  const lit = () => { const s = new THREE.Scene(); s.environment = env;
+    const key = new THREE.DirectionalLight(0xfff4e8, 0.85); key.position.set(-0.5, 0.7, 1); s.add(key);
+    const rim = new THREE.DirectionalLight(0x9fd8ff, 0.45); rim.position.set(0.8, 0.3, -0.6); s.add(rim); return s; };
+  const mkGeo = () => { const geo = new THREE.BufferGeometry();
+    const pos = new THREE.BufferAttribute(new Float32Array(NV * 3), 3); pos.setUsage(THREE.DynamicDrawUsage);
+    const col = new THREE.BufferAttribute(new Float32Array(NV * 3), 3); col.setUsage(THREE.DynamicDrawUsage);
+    geo.setAttribute("position", pos); geo.setAttribute("color", col); geo.setIndex(new THREE.BufferAttribute(FACES, 1)); return {geo, pos, col}; };
+  P = mkGeo(); T = mkGeo();                                     // one geometry for the prediction, one for the truth
+  const clay = () => new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.6, metalness: 0, envMapIntensity: 0.38});
+  SC.pred = lit(); SC.pred.add(new THREE.Mesh(P.geo, clay()));
+  SC.true = lit(); SC.true.add(new THREE.Mesh(T.geo, clay()));
+  // hologram: the SAME predicted geometry, an additive cyan shell with scanlines and a slow sweep, as in holo.html
+  HOLO = new THREE.ShaderMaterial({
+    uniforms: {uTime: {value: 0}, uSweep: {value: RM ? 0 : 1}, uReveal: {value: 1}, uLo: {value: yLo}, uHi: {value: yHi}},
+    vertexShader: `attribute float aDim; varying vec3 vN; varying vec3 vV; varying float vY; varying float vD;
+      void main(){ vD = aDim; vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vY = position.y; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform float uTime; uniform float uSweep; uniform float uReveal; uniform float uLo; uniform float uHi;
+      varying vec3 vN; varying vec3 vV; varying float vY; varying float vD;
+      void main(){ float yy = (vY - uLo) / (uHi - uLo); if (yy > uReveal) discard;
+        float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.0);
+        float scan = 0.6 + 0.4 * step(0.5, fract(gl_FragCoord.y / 3.0));
+        float s = 1.0 - fract(uTime * 0.12); float sweep = uSweep * exp(-pow((yy - s) * 10.0, 2.0));
+        float edge = uReveal < 1.0 ? exp(-pow((yy - uReveal) * 40.0, 2.0)) : 0.0;
+        gl_FragColor = vec4(vec3(0.21, 0.89, 1.0) * (0.06 + 0.75 * f + 0.35 * sweep + 1.2 * edge) * scan * vD, 1.0); }`,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false});
+  const PARTB = new Uint8Array(buf(D.mesh.part)), dim = new Float32Array(NV); for (let i = 0; i < NV; i++) dim[i] = PARTB[i] ? 0.25 : 1;
+  P.geo.setAttribute("aDim", new THREE.BufferAttribute(dim, 1));
+  SC.holo = new THREE.Scene(); const hm = new THREE.Mesh(P.geo, HOLO); hm.frustumCulled = false; SC.holo.add(hm);
   CONTROLS = new THREE.OrbitControls(CAM, STAGE);
   CONTROLS.target.copy(TARGET); CONTROLS.enableDamping = true; CONTROLS.dampingFactor = 0.08; CONTROLS.enablePan = false;
   CONTROLS.minDistance = DIST * 0.55; CONTROLS.maxDistance = DIST * 1.8; CONTROLS.rotateSpeed = 0.8; CONTROLS.autoRotateSpeed = 1.2;
   CONTROLS.addEventListener("start", () => stopSpin());
+  CONTROLS.addEventListener("change", () => { dirty = true; });
   CONTROLS.update();
-  // render only while something moves: damping, auto-rotate, or the Explore tab becoming visible
-  (function loop() { requestAnimationFrame(loop); if (!$("#v-explore").classList.contains("on")) return; if (CONTROLS.update() || CONTROLS.autoRotate) drawAll(); })();
-  CONTROLS.addEventListener("change", drawAll);
 }
-new ResizeObserver(() => viewers.forEach(v => v.resize())).observe(STAGE);
+const TILE = {pred: null, true: null, holo: new (window.THREE ? THREE.Color : Object)(0x02060c)};
+function readTiles() { if (!R) return; const c = getComputedStyle(document.documentElement).getPropertyValue("--tile").trim() || "#E3E8EC";
+  TILE.pred = new THREE.Color(c); TILE.true = new THREE.Color(c); dirty = true; }
+window.onThemeChange = readTiles; readTiles();
+function rectOf(name) { const c = CV.getBoundingClientRect(), r = CELLS[name].getBoundingClientRect();
+  return [r.left - c.left, c.bottom - r.bottom, r.width, r.height]; }
+function renderTile(name) { const [x, y, w, h] = rectOf(name); if (w < 2 || h < 2) return;
+  R.setViewport(x, y, w, h); R.setScissor(x, y, w, h); R.setClearColor(TILE[name], 1); R.clear(); R.render(SC[name], CAM); }
+function resize3D() { if (!R) return; const w = CV.clientWidth, h = CV.clientHeight; if (!w || !h) return;
+  R.setSize(w, h, false); const [, , cw, ch] = rectOf("pred");
+  if (cw && ch) { CAM.aspect = cw / ch; CAM.updateProjectionMatrix();
+    const fit = Math.max(1, 0.5 / CAM.aspect);
+    if (Math.abs(fit - FIT) > 0.01 && CONTROLS) { const k = fit / FIT; FIT = fit;
+      CAM.position.sub(TARGET).multiplyScalar(k).add(TARGET); CONTROLS.minDistance = DIST * FIT * 0.55; CONTROLS.maxDistance = DIST * FIT * 1.8; CONTROLS.update(); } }
+  dirty = true; }
+// hologram state: H pauses it; reduced motion stops the sweep and skips the reveal
+const H = {paused: false, t: 0, last: 0, revealAt: -1e9};
+function holoLive() { return !RM && !H.paused; }
+if (R) (function loop(now) {
+  requestAnimationFrame(loop);
+  if (!$("#v-explore").classList.contains("on")) { H.last = now; return; }
+  if (holoLive()) H.t += Math.min(50, now - (H.last || now)) / 1000;
+  H.last = now;
+  const rev = holoLive() ? Math.min(1, (now - H.revealAt) / 900) : 1;
+  HOLO.uniforms.uTime.value = H.t; HOLO.uniforms.uReveal.value = rev;
+  if (CONTROLS.update() || CONTROLS.autoRotate) dirty = true;
+  if (dirty) { renderTile("pred"); renderTile("true"); renderTile("holo"); dirty = false; }
+  else if (holoLive() || rev < 1) renderTile("holo");          // only the hologram tile animates every frame
+})(0);
+new ResizeObserver(resize3D).observe(STAGE);
+function setGeo(G, pos, col) { if (!G) return; G.pos.array.set(pos); G.pos.needsUpdate = true;
+  const lin = G.col.array; for (let i = 0; i < col.length; i++) lin[i] = toLin(col[i]); G.col.needsUpdate = true;
+  G.geo.computeVertexNormals(); G.geo.computeBoundingSphere(); dirty = true; }
 
 /* ---------- colours ---------- */
 const CLAY = [0.76, 0.775, 0.79];
@@ -509,7 +560,7 @@ function paintPrediction(beta) {
   decode(beta, predPos);
   let col = clayCol;
   if (S.err) { for (let i = 0; i < NV; i++) { const j = i * 3; const d = Math.hypot(predPos[j] - truePos[j], predPos[j + 1] - truePos[j + 1], predPos[j + 2] - truePos[j + 2]); errCol.set(ramp(d / 10), j); } col = errCol; }
-  VP.set(predPos, col);
+  setGeo(P, predPos, col);
 }
 function showModel(animate) {
   const s = subj(), m = MODELS[S.model], target = s.pred[m.key];
@@ -524,30 +575,33 @@ function showModel(animate) {
   }
   $$("#modelSeg button").forEach((b, i) => b.setAttribute("aria-pressed", i === S.model));
   $$("#errBars .bar").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === m.key));
-  $("#predTag").innerHTML = "Predicted<small>" + m.name + "</small>";
-  $("#predMM").innerHTML = s.mesh_mm[m.key].toFixed(2) + " mm<small>average error</small>";
+  $("#predMM").innerHTML = s.mesh_mm[m.key].toFixed(2) + " mm<small>average error</small>";   // app/data/demo.js mesh_mm, as before
 }
 function showPerson(i, keepView) {
   S.person = i; const s = subj();
-  decode(s.beta_true, truePos); VT.set(truePos, clayCol);
+  decode(s.beta_true, truePos); setGeo(T, truePos, clayCol); H.revealAt = performance.now();
   S.shown = null; showModel(false);
   $$("#plist li button").forEach(b => b.setAttribute("aria-current", +b.dataset.i === i));
   const cur = $(`#plist li button[data-i="${i}"]`); if (cur) cur.scrollIntoView({block: "nearest"});
-  $("#who").textContent = s.id.replace("SUBJ-", "Person ");
   const hz = z => (Math.abs(z) < 0.25 ? "about average" : (z > 0 ? "above" : "below") + " average") + ` (${fmt(z, 1)} SD)`;
-  $("#facts").innerHTML = `<dt>Sex</dt><dd>${s.sex === "male" ? "Male" : "Female"}</dd><dt>Age</dt><dd>${s.age.toFixed(0)} years</dd>
-    <dt>Height</dt><dd>${hz(s.height_z)}</dd><dt>Weight</dt><dd>${hz(s.weight_z)}</dd><dt>Ancestry</dt><dd>Simulated group ${s.group}</dd>`;
+  // demographics from app/data/demo.js; formats unchanged
+  $("#facts").innerHTML = `<dt>ID</dt><dd>${s.id.replace("SUBJ-", "")}</dd><dt>Gender</dt><dd>${s.sex === "male" ? "Male" : "Female"}</dd><dt>Age</dt><dd>${s.age.toFixed(0)} years</dd>
+    <dt>Height</dt><dd>${hz(s.height_z)}</dd><dt>Weight</dt><dd>${hz(s.weight_z)}</dd><dt>Ancestry group</dt><dd>Simulated group ${s.group}</dd>`;
   // error bars for this person
   const mx = Math.max(...MODELS.map(m => s.mesh_mm[m.key])) * 1.05;
   $("#errBars").innerHTML = MODELS.map((m, j) => `<button class="bar" data-k="${m.key}" data-j="${j}" aria-pressed="${j === S.model}">
       <span class="lab">${m.name}</span><span class="val">${s.mesh_mm[m.key].toFixed(2)} mm</span>
-      <span class="track"><span class="fill" style="display:block;width:${100 * s.mesh_mm[m.key] / mx}%;background:${COL[m.key]}"></span></span></button>`).join("");
+      <span class="track"><span class="fill" style="width:${100 * s.mesh_mm[m.key] / mx}%"></span></span></button>`).join("");
   $$("#errBars .bar").forEach(b => b.onclick = () => { S.model = +b.dataset.j; showModel(true); });
   const best = MODELS.reduce((a, m) => s.mesh_mm[m.key] < s.mesh_mm[a.key] ? m : a, MODELS[0]);
   const gain = s.mesh_mm.demographics - s.mesh_mm[best.key];
-  $("#errLead").textContent = best.key === "demographics" || best.key === "mean_face"
+  // ridge versus demographics for this person (app/data/demo.js mesh_mm), same two decimals as before
+  const rg = s.mesh_mm.demographics - s.mesh_mm.ridge_demo_snp;
+  const head = rg >= 0 ? `<b>Ridge is ${rg.toFixed(2)} mm closer than demographics alone.</b>` : `<b>Ridge is ${(-rg).toFixed(2)} mm further than demographics alone.</b>`;
+  $("#errLead").innerHTML = head + " " + (best.key === "demographics" || best.key === "mean_face"
     ? `For this person the genetic models do not beat the demographic baseline. That happens: on average they do, not for everyone.`
-    : `${best.name} gets closest, ${gain.toFixed(2)} mm nearer than demographics alone. The difference is what the genotype added for this person.`;
+    : best.key === "ridge_demo_snp" ? `The difference is what the genotype added for this person.`
+    : `${best.name} gets closest, ${gain.toFixed(2)} mm nearer than demographics alone.`);
   // appearance
   const L = D.appearance_labels, SW = {
     blue: "#6E93B8", intermediate: "#8C8A5A", brown: "#6B4423", blond: "#D8B86A", red: "#B0562E", black: "#2A2523",
@@ -563,27 +617,35 @@ function showPerson(i, keepView) {
 }
 
 /* ---------- controls ---------- */
-$("#modelSeg").innerHTML = MODELS.map((m, i) => `<button aria-pressed="${i === S.model}" data-i="${i}" title="Uses ${m.uses}"><span class="sw" style="background:${COL[m.key]}"></span>${m.name}</button>`).join("");
+$("#modelSeg").innerHTML = MODELS.map((m, i) => `<button aria-pressed="${i === S.model}" data-i="${i}" title="Uses ${m.uses}">${m.name}</button>`).join("");
 $$("#modelSeg button").forEach(b => b.onclick = () => { S.model = +b.dataset.i; showModel(true); });
 function renderList() {
   const f = S.filter, idx = D.subjects.map((s, i) => i).filter(i => (f.sex === "all" || D.subjects[i].sex === f.sex) && (f.group === "all" || D.subjects[i].group === f.group));
   $("#plist").innerHTML = idx.map(i => { const s = D.subjects[i], g = s.mesh_mm.demographics - s.mesh_mm.ridge_demo_snp;
     return `<li><button data-i="${i}" aria-current="${i === S.person}"><span class="pid">${s.id.replace("SUBJ-", "Person ")}</span>
-      <span class="pbest" title="How much closer ridge gets than demographics alone">${fmt(g, 1)} mm</span>
+      <span class="pbest" title="How much closer ridge gets than demographics alone">${fmt(g, 1)}</span>
       <span class="pmeta">${s.sex === "male" ? "Male" : "Female"}, ${s.age.toFixed(0)}, group ${s.group}</span></button></li>`; }).join("");
   $$("#plist li button").forEach(b => b.onclick = () => showPerson(+b.dataset.i));
   $("#peopleH").textContent = `Held-out people (${idx.length})`;
   return idx;
 }
-$$(".chip").forEach(c => c.onclick = () => {
-  S.filter[c.dataset.f] = c.dataset.v;
-  $$(`.chip[data-f="${c.dataset.f}"]`).forEach(x => x.setAttribute("aria-pressed", x === c));
+[["#fSex", "sex"], ["#fGroup", "group"]].forEach(([sel, f]) => $(sel).onchange = e => {
+  S.filter[f] = e.target.value;
   const idx = renderList(); if (idx.length && !idx.includes(S.person)) showPerson(idx[0]);
 });
 $("#errToggle").onchange = e => { S.err = e.target.checked; $("#legend").classList.toggle("on", S.err); paintPrediction(S.shown); };
 function stopSpin() { if (CONTROLS) CONTROLS.autoRotate = false; $("#spinBtn").setAttribute("aria-pressed", false); }
-$("#resetView").onclick = () => { stopSpin(); camHome(0); if (CONTROLS) CONTROLS.update(); drawAll(); };
-$("#spinBtn").onclick = () => { if (!CONTROLS) return; CONTROLS.autoRotate = !CONTROLS.autoRotate; $("#spinBtn").setAttribute("aria-pressed", CONTROLS.autoRotate); };
+$("#resetView").onclick = () => { stopSpin(); camHome(0);
+  // drop any leftover drag momentum so the faces settle facing forward
+  if (CONTROLS) { CONTROLS.enableDamping = false; CONTROLS.update(); camHome(0); CONTROLS.update(); CONTROLS.enableDamping = true; } dirty = true; };
+// reduced motion: no auto-rotation
+if (RM) { $("#spinBtn").disabled = true; $("#spinBtn").title = "Off because the system asks for reduced motion"; }
+$("#spinBtn").onclick = () => { if (!CONTROLS || RM) return; CONTROLS.autoRotate = !CONTROLS.autoRotate; $("#spinBtn").setAttribute("aria-pressed", CONTROLS.autoRotate); };
+// keys popover (the ? button or the ? key)
+const kb = $("#keysBtn"), kp = $("#keysPop");
+function keysOpen(o) { kp.classList.toggle("open", o); kb.setAttribute("aria-expanded", o); }
+kb.onclick = e => { e.stopPropagation(); keysOpen(!kp.classList.contains("open")); };
+document.addEventListener("click", e => { if (!kp.contains(e.target) && e.target !== kb) keysOpen(false); });
 document.addEventListener("keydown", e => {
   if (!$("#v-explore").classList.contains("on") || e.target.closest("input,select,textarea,nav") || e.metaKey || e.ctrlKey || e.altKey) return;
   const idx = [...$$("#plist li button")].map(b => +b.dataset.i), p = idx.indexOf(S.person);
@@ -591,9 +653,11 @@ document.addEventListener("keydown", e => {
   else if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); S.model = Math.max(0, Math.min(MODELS.length - 1, S.model + (e.key === "ArrowRight" ? 1 : -1))); showModel(true); }
   else if (e.key.toLowerCase() === "e") { const t = $("#errToggle"); t.checked = !t.checked; t.onchange({target: t}); }
   else if (e.key.toLowerCase() === "f") $("#resetView").click();
-  else if (e.key === "?") $("#keys").scrollIntoView({behavior: RM ? "auto" : "smooth"});
+  else if (e.key.toLowerCase() === "h") { H.paused = !H.paused; dirty = true; }
+  else if (e.key === "?") keysOpen(!kp.classList.contains("open"));
+  else if (e.key === "Escape") keysOpen(false);
 });
-const cm = D.cohort_metrics;
+const cm = D.cohort_metrics;   // report F26-082, Explore figure (ch. 7): 469 people, 3.00 / 2.64 / 2.81 mm
 $("#cohortNote").textContent = `Across all ${D.results.simulated.cohort.test} held-out people: demographics ${cm.demographics.mesh_mm.toFixed(2)} mm, ridge ${cm.ridge_demo_snp.mesh_mm.toFixed(2)} mm, neural net ${cm.mlp.mesh_mm.toFixed(2)} mm.`;
 
 /* ---------- charts (inline SVG) ---------- */
