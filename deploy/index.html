@@ -494,15 +494,20 @@ if (R) {
     fragmentShader: `uniform float uTime; uniform float uSweep; uniform float uReveal; uniform float uLo; uniform float uHi;
       varying vec3 vN; varying vec3 vV; varying float vY; varying float vD;
       void main(){ float yy = (vY - uLo) / (uHi - uLo); if (yy > uReveal) discard;
-        float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.0);
+        vec3 n = normalize(vN); float f = pow(1.0 - abs(dot(n, normalize(vV))), 2.0);
+        float lit = max(dot(n, normalize(vec3(-0.4, 0.6, 0.7))), 0.0);
         float scan = 0.6 + 0.4 * step(0.5, fract(gl_FragCoord.y / 3.0));
         float s = 1.0 - fract(uTime * 0.12); float sweep = uSweep * exp(-pow((yy - s) * 10.0, 2.0));
         float edge = uReveal < 1.0 ? exp(-pow((yy - uReveal) * 40.0, 2.0)) : 0.0;
-        gl_FragColor = vec4(vec3(0.21, 0.89, 1.0) * (0.06 + 0.75 * f + 0.35 * sweep + 1.2 * edge) * scan * vD, 1.0); }`,
+        gl_FragColor = vec4(vec3(0.21, 0.89, 1.0) * (0.05 + 0.55 * lit + 0.6 * f + 0.35 * sweep + 1.2 * edge) * scan * vD, 1.0); }`,
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false});
-  const PARTB = new Uint8Array(buf(D.mesh.part)), dim = new Float32Array(NV); for (let i = 0; i < NV; i++) dim[i] = PARTB[i] ? 0.25 : 1;
+  const PARTB = new Uint8Array(buf(D.mesh.part)), dim = new Float32Array(NV); for (let i = 0; i < NV; i++) dim[i] = PARTB[i] ? 0.7 : 1;
   P.geo.setAttribute("aDim", new THREE.BufferAttribute(dim, 1));
-  SC.holo = new THREE.Scene(); const hm = new THREE.Mesh(P.geo, HOLO); hm.frustumCulled = false; SC.holo.add(hm);
+  SC.holo = new THREE.Scene();
+  const occ = new THREE.Mesh(P.geo, new THREE.MeshBasicMaterial({colorWrite: false})); occ.renderOrder = 0; occ.frustumCulled = false;
+  const hm = new THREE.Mesh(P.geo, HOLO); hm.renderOrder = 1; hm.frustumCulled = false;
+  HOLO.depthTest = true; HOLO.depthFunc = THREE.LessEqualDepth;
+  SC.holo.add(occ, hm);
   CONTROLS = new THREE.OrbitControls(CAM, STAGE);
   CONTROLS.target.copy(TARGET); CONTROLS.enableDamping = true; CONTROLS.dampingFactor = 0.08; CONTROLS.enablePan = false;
   CONTROLS.minDistance = DIST * 0.55; CONTROLS.maxDistance = DIST * 1.8; CONTROLS.rotateSpeed = 0.8; CONTROLS.autoRotateSpeed = 1.2;
