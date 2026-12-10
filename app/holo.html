@@ -38,9 +38,9 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden;font-family:"I
 <canvas id="c" aria-label="Predicted face, revealed as a hologram"></canvas>
 <div class="fx scan"></div><div class="fx vig"></div><div class="sweep"></div>
 <a id="back" href="index.html">&larr; Back to the app</a>
-<div id="badge">Simulated faces</div>
+<div id="badge">Real DNA · Synthetic faces</div>
 <div class="ui" id="title"><h1>Face<b>Con</b>: a face, predicted from DNA</h1>
-  <p>3D shape from our model, eye, hair and skin colour from HIrisPlex-S</p></div>
+  <p>1000 Genomes cohort: 3D shape from ridge regression, eye, hair and skin colour from HIrisPlex-S</p></div>
 <div class="ui" id="foot"><div id="sid"></div><div id="model"></div><div id="phase"></div><div id="chips"></div></div>
 <div id="hint">Space pauses, click or the right arrow shows the next person, Esc goes back</div>
 
@@ -91,7 +91,7 @@ const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const NAMES = {eye: "Eyes", hair: "Hair", skin: "Skin"};
 
 // ---- three.js scene: a solid head and a wireframe that share one position buffer ----
-if (!window.THREE || !THREE.RoomEnvironment) { document.getElementById("phase").textContent = "This page could not load three.js. Keep the vendor folder next to it, or connect to the internet for the hosted copy."; throw new Error("three.js missing"); }
+if (!window.THREE || !THREE.RoomEnvironment) { document.getElementById("phase").textContent = "This page needs three.js: keep the vendor folder next to it, or connect to the internet for the hosted copy."; throw new Error("three.js missing"); }
 const cv = document.getElementById("c");
 const R = new THREE.WebGLRenderer({canvas: cv, antialias: true});
 R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.outputEncoding = THREE.sRGBEncoding;
@@ -128,8 +128,8 @@ function start(i) {
   const col = COLA.array;
   for (let i = 0; i < NV; i++) { const r = REGION[i], c = r === 1 ? H : r === 2 ? [0.93, 0.92, 0.89] : r === 3 ? E : r === 4 ? [0.04, 0.04, 0.05] : Sk; col[i * 3] = toLin(c[0]); col[i * 3 + 1] = toLin(c[1]); col[i * 3 + 2] = toLin(c[2]); }
   COLA.needsUpdate = true;
-  document.getElementById("sid").textContent = s.id.replace("SUBJ-", "Person ") + `, ${s.sex}, ${s.age.toFixed(0)}`;
-  document.getElementById("model").textContent = `Shape: ridge regression on demographics and SNPs, ${s.mesh_mm[MODEL].toFixed(2)} mm from the true face`;
+  document.getElementById("sid").textContent = s.id.replace("SUBJ-", "Person ") + `, ${s.sex === "male" ? "male" : "female"}, ${s.age.toFixed(0)}, ${s.group}`;
+  document.getElementById("model").textContent = `Shape: ridge regression on demographics and 256 screened SNPs, ${s.mesh_mm[MODEL].toFixed(2)} mm from the true face`;
   document.getElementById("chips").innerHTML = [["eye", ec, ep], ["hair", hc, hp], ["skin", kc, kp]].map(([t, c, p]) =>
     `<div class="chip"><span class="sw" style="background:${PAL[t][c]}"></span>${NAMES[t]}: ${c.replace(/_/g, " ")} <small>${Math.round(100 * p)}%</small></div>`).join("");
   phase = RM ? 2 : 0; t0 = performance.now();

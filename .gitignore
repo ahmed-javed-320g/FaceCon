@@ -23,3 +23,7 @@ outputs/large/
 tmp/
 data/pgp/
 report/main.pdf
+
+# 1000 Genomes genotypes (copied from the GPU machine) and the cohort built from them
+outputs/kg_geno/
+outputs/kg/
