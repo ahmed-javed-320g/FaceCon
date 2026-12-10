@@ -110,6 +110,7 @@ body:has(#v-explore.on) footer{display:none}
 .cell .mm{position:absolute;left:16px;top:40px;color:var(--tile-ink);font-size:20px;font-weight:600;font-stretch:85%}
 .cell .mm small{font-size:13px;font-weight:400;color:var(--tile-muted);font-stretch:100%;margin-left:8px}
 .cell.holo .tag{color:#bfeaf5}
+.cell.holo::after{content:"";position:absolute;inset:0;border-radius:var(--r-s);pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(54,227,255,.05) 0,rgba(54,227,255,.05) 1px,transparent 2px,transparent 4px);mix-blend-mode:screen;opacity:.5}
 .stage .msg{position:absolute;inset:auto 16px 16px;margin:0;color:var(--ink);font-size:13px;max-width:56ch;z-index:2}
 .under{display:flex;gap:16px;align-items:center;min-height:32px;border-top:1px solid var(--line);padding-top:16px;flex-wrap:nowrap;white-space:nowrap}
 .toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:550}
@@ -461,7 +462,7 @@ const DIST = ext / Math.tan(15 * Math.PI / 180) * 1.1;
 let FIT = 1;                                              // >1 pulls the camera back when the tiles are narrow
 function camHome(yaw = 0.35) { if (!CAM) return; const d = DIST * FIT; CAM.position.set(cx + Math.sin(yaw) * d, cy + d * 0.05, cz + Math.cos(yaw) * d); CAM.lookAt(TARGET); }
 camHome();
-let CONTROLS = null, R = null, P = null, T = null, HOLO = null, dirty = true;
+let CONTROLS = null, R = null, P = null, T = null, HOLO = null, HG = null, HCOL = null, HSOLID = null, dirty = true;
 const SC = {};
 const toLin = c => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));   // sRGB -> linear for vertex colours
 try { if (!HAS3D) throw new Error("no three.js"); R = new THREE.WebGLRenderer({canvas: CV, antialias: true, alpha: true, preserveDrawingBuffer: true}); }   // keep the still tiles while only the hologram redraws
@@ -488,10 +489,10 @@ if (R) {
   SC.true = lit(); SC.true.add(new THREE.Mesh(T.geo, clay()));
   // hologram: the SAME predicted geometry, an additive cyan shell with scanlines and a slow sweep, as in holo.html
   HOLO = new THREE.ShaderMaterial({
-    uniforms: {uTime: {value: 0}, uSweep: {value: RM ? 0 : 1}, uReveal: {value: 1}, uLo: {value: yLo}, uHi: {value: yHi}},
+    uniforms: {uTime: {value: 0}, uSweep: {value: RM ? 0 : 1}, uReveal: {value: 1}, uShell: {value: 1}, uLo: {value: yLo}, uHi: {value: yHi}},
     vertexShader: `attribute float aDim; varying vec3 vN; varying vec3 vV; varying float vY; varying float vD;
       void main(){ vD = aDim; vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vY = position.y; gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `uniform float uTime; uniform float uSweep; uniform float uReveal; uniform float uLo; uniform float uHi;
+    fragmentShader: `uniform float uTime; uniform float uSweep; uniform float uReveal; uniform float uShell; uniform float uLo; uniform float uHi;
       varying vec3 vN; varying vec3 vV; varying float vY; varying float vD;
       void main(){ float yy = (vY - uLo) / (uHi - uLo); if (yy > uReveal) discard;
         vec3 n = normalize(vN); float f = pow(1.0 - abs(dot(n, normalize(vV))), 2.0);
@@ -499,15 +500,21 @@ if (R) {
         float scan = 0.6 + 0.4 * step(0.5, fract(gl_FragCoord.y / 3.0));
         float s = 1.0 - fract(uTime * 0.12); float sweep = uSweep * exp(-pow((yy - s) * 10.0, 2.0));
         float edge = uReveal < 1.0 ? exp(-pow((yy - uReveal) * 40.0, 2.0)) : 0.0;
-        gl_FragColor = vec4(vec3(0.21, 0.89, 1.0) * (0.05 + 0.55 * lit + 0.6 * f + 0.35 * sweep + 1.2 * edge) * scan * vD, 1.0); }`,
+        gl_FragColor = vec4(vec3(0.21, 0.89, 1.0) * ((0.05 + 0.55 * lit + 0.6 * f) * uShell + 0.35 * sweep + 1.2 * edge) * scan * vD, 1.0); }`,
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false});
   const PARTB = new Uint8Array(buf(D.mesh.part)), dim = new Float32Array(NV); for (let i = 0; i < NV; i++) dim[i] = PARTB[i] ? 0.7 : 1;
   P.geo.setAttribute("aDim", new THREE.BufferAttribute(dim, 1));
   SC.holo = new THREE.Scene();
   const occ = new THREE.Mesh(P.geo, new THREE.MeshBasicMaterial({colorWrite: false})); occ.renderOrder = 0; occ.frustumCulled = false;
-  const hm = new THREE.Mesh(P.geo, HOLO); hm.renderOrder = 1; hm.frustumCulled = false;
+  const hm = new THREE.Mesh(P.geo, HOLO); hm.renderOrder = 2; hm.frustumCulled = false;
   HOLO.depthTest = true; HOLO.depthFunc = THREE.LessEqualDepth;
-  SC.holo.add(occ, hm);
+  HG = new THREE.BufferGeometry(); HG.setAttribute("position", P.pos); HG.setIndex(P.geo.getIndex());
+  HCOL = new THREE.BufferAttribute(new Float32Array(NV * 3), 3); HCOL.setUsage(THREE.DynamicDrawUsage); HG.setAttribute("color", HCOL);
+  HSOLID = new THREE.Mesh(HG, new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.6, metalness: 0, envMapIntensity: 0.5, transparent: true, opacity: 0}));
+  HSOLID.renderOrder = 1; HSOLID.frustumCulled = false;
+  const hk = new THREE.DirectionalLight(0x9fe8ff, 0.8); hk.position.set(-0.4, 0.7, 1.2);
+  const hw = new THREE.DirectionalLight(0xffe9d2, 0.35); hw.position.set(0.6, -0.1, 0.8);
+  SC.holo.environment = env; SC.holo.add(hk, hw, occ, HSOLID, hm);
   CONTROLS = new THREE.OrbitControls(CAM, STAGE);
   CONTROLS.target.copy(TARGET); CONTROLS.enableDamping = true; CONTROLS.dampingFactor = 0.08; CONTROLS.enablePan = false;
   CONTROLS.minDistance = DIST * 0.55; CONTROLS.maxDistance = DIST * 1.8; CONTROLS.rotateSpeed = 0.8; CONTROLS.autoRotateSpeed = 1.2;
@@ -538,16 +545,46 @@ if (R) (function loop(now) {
   if (!$("#v-explore").classList.contains("on")) { H.last = now; return; }
   if (holoLive()) H.t += Math.min(50, now - (H.last || now)) / 1000;
   H.last = now;
-  const rev = holoLive() ? Math.min(1, (now - H.revealAt) / 900) : 1;
-  HOLO.uniforms.uTime.value = H.t; HOLO.uniforms.uReveal.value = rev;
+  const e = now - H.revealAt, live = holoLive();
+  const rev = live ? Math.min(1, e / 900) : 1, col = live ? Math.min(1, Math.max(0, (e - 900) / 900)) : 1;
+  HOLO.uniforms.uTime.value = H.t; HOLO.uniforms.uReveal.value = rev; HOLO.uniforms.uShell.value = 1 - 0.88 * col;   // as holo.html: the shell fades to a trace once the colours are in
+  HSOLID.visible = col > 0.01; HSOLID.material.opacity = col; HOLO.uniforms.uSweep.value = RM ? 0 : 1 - 0.6 * col;
   if (CONTROLS.update() || CONTROLS.autoRotate) dirty = true;
   if (dirty) { renderTile("pred"); renderTile("true"); renderTile("holo"); dirty = false; }
-  else if (holoLive() || rev < 1) renderTile("holo");          // only the hologram tile animates every frame
+  else if (holoLive() || rev < 1 || col < 1) renderTile("holo");          // only the hologram tile animates every frame
 })(0);
 new ResizeObserver(resize3D).observe(STAGE);
 function setGeo(G, pos, col) { if (!G) return; G.pos.array.set(pos); G.pos.needsUpdate = true;
   const lin = G.col.array; for (let i = 0; i < col.length; i++) lin[i] = toLin(col[i]); G.col.needsUpdate = true;
-  G.geo.computeVertexNormals(); G.geo.computeBoundingSphere(); dirty = true; }
+  G.geo.computeVertexNormals(); G.geo.computeBoundingSphere();
+  if (G === P && HG && !HG.getAttribute("normal")) HG.setAttribute("normal", P.geo.getAttribute("normal"));
+  dirty = true; }
+
+/* ---------- hologram colouring: as in holo.html (most likely eye, hair and skin class; same palette and regions) ---------- */
+const HPAL = {
+  eye: {blue: "#5b86b6", intermediate: "#7d7a45", brown: "#5a3b22"},
+  hair: {blond: "#d8b86a", brown: "#5b3a22", red: "#a4492a", black: "#1c1714"},
+  skin: {very_pale: "#f3dccb", pale: "#e6c2a3", intermediate: "#c6946b", dark: "#8b5a3c", dark_to_black: "#4e3424"}};
+const HREGION = (() => { const PART = new Uint8Array(buf(D.mesh.part)), out = new Uint8Array(NV);
+  let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+  for (let i = 0; i < NV; i++) if (PART[i] === 0) for (let j = 0; j < 3; j++) { lo[j] = Math.min(lo[j], MEAN[i * 3 + j]); hi[j] = Math.max(hi[j], MEAN[i * 3 + j]); }
+  const ry = hi[1] - lo[1], rz = hi[2] - lo[2], eyeC = {};
+  for (let i = 0; i < NV; i++) if (PART[i]) { const c = eyeC[PART[i]] || (eyeC[PART[i]] = [0, 0, 0, 0]); c[0] += MEAN[i * 3]; c[1] += MEAN[i * 3 + 1]; c[2] += MEAN[i * 3 + 2]; c[3]++; }
+  for (const k in eyeC) { const c = eyeC[k]; c[0] /= c[3]; c[1] /= c[3]; c[2] /= c[3]; }
+  for (let i = 0; i < NV; i++) { const x = MEAN[i * 3], y = MEAN[i * 3 + 1], z = MEAN[i * 3 + 2];
+    if (PART[i] === 0) { const yy = (y - lo[1]) / ry, zz = (z - lo[2]) / rz;
+      if (yy > 0.80 || (yy > 0.60 && zz < 0.42) || (yy > 0.70 && zz < 0.62 && Math.abs(x) > 0.55 * (hi[0] - lo[0]) / 2)) out[i] = 1; }
+    else { const c = eyeC[PART[i]], dx = x - c[0], dy = y - c[1], dz = z - c[2], fz = dz / (Math.hypot(dx, dy, dz) || 1);
+      out[i] = fz > 0.95 ? 4 : fz > 0.82 ? 3 : 2; } }
+  return out; })();
+function paintHolo(s) { if (!HCOL) return;
+  const pick = tr => { const p = s.appearance[tr], j = p.indexOf(Math.max(...p)); return D.appearance_labels[tr][j]; };
+  const rgb = h => [1, 3, 5].map(i => toLin(parseInt(h.slice(i, i + 2), 16) / 255));
+  const E = rgb(HPAL.eye[pick("eye")]), Hc = rgb(HPAL.hair[pick("hair")]), K = rgb(HPAL.skin[pick("skin")]);
+  const SCL = [0.93, 0.92, 0.89].map(toLin), PUP = [0.04, 0.04, 0.05].map(toLin), a = HCOL.array;
+  for (let i = 0; i < NV; i++) { const r = HREGION[i], c = r === 1 ? Hc : r === 2 ? SCL : r === 3 ? E : r === 4 ? PUP : K;
+    a[i * 3] = c[0]; a[i * 3 + 1] = c[1]; a[i * 3 + 2] = c[2]; }
+  HCOL.needsUpdate = true; dirty = true; }
 
 /* ---------- colours ---------- */
 const CLAY = [0.76, 0.775, 0.79];
@@ -584,7 +621,7 @@ function showModel(animate) {
 }
 function showPerson(i, keepView) {
   S.person = i; const s = subj();
-  decode(s.beta_true, truePos); setGeo(T, truePos, clayCol); H.revealAt = performance.now();
+  decode(s.beta_true, truePos); setGeo(T, truePos, clayCol); paintHolo(s); H.revealAt = performance.now();
   S.shown = null; showModel(false);
   $$("#plist li button").forEach(b => b.setAttribute("aria-current", +b.dataset.i === i));
   const cur = $(`#plist li button[data-i="${i}"]`); if (cur) cur.scrollIntoView({block: "nearest"});
